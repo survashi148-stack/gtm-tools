@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cross-Sell Whitespace Map</title>
-<meta name="claude:search" content="Interactive concept prototype by Urvashi Sharma: a cross-sell whitespace map that scores every product an account does not yet own, with filters, account plays and talk tracks, on fictional sample accounts.">
+<meta name="claude:search" content="Interactive personal project by Urvashi Sharma: a cross-sell whitespace map that scores every product an account does not yet own, with filters, account plays and talk tracks, on fictional sample accounts.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>:root{color-scheme:dark;--a:#2bb673;--al:#5fd49a;--y:#f1c21b;--r:#fa4d56;--o:#ff9f43;--bg:#0b0d0c;--bg2:#141716;--bg3:#1c201e;--bor:#2a302d;--tx:#f2f4f3;--tx2:#b4bbb8;--tx3:#939c97}
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;font-size:15px}a{color:var(--al)}
@@ -47,7 +47,7 @@ td{border-bottom:1px solid rgba(255,255,255,.05);padding:5px;text-align:center;f
 <tr><td>Account health</td><td>0–15</td><td>At-risk accounts score 0 and are flagged: fix the relationship before selling into it.</td></tr>
 <tr><td>Segment</td><td>3–10</td><td>Enterprise accounts score higher for breadth of buying centers.</td></tr>
 <tr><td>Deal estimate</td><td>None</td><td>A placeholder first-year value per product, scaled by segment. Replace with your price book and win history.</td></tr></table></div><p class="note">All accounts, figures and affinities on this page are illustrative. Product names are trademarks of their owners.</p></div>
-</main><footer><div class="wrap">Concept prototype prepared by Urvashi Sharma for discussion. Sample data is fictional.</div></footer><div class="toast" id="toast" role="status"></div>
+</main><footer><div class="wrap">Personal project prepared by Urvashi Sharma for discussion. Sample data is fictional.</div></footer><div class="toast" id="toast" role="status"></div>
 <script>
 const PRODUCTS=[['oe','OE','OpenEdge',120],['sf','SF','Sitefinity',90],['dp','DP','MarkLogic / Data Platform',200],['rag','RAG','Agentic RAG',60],['domo','DOMO','Domo',110],['mft','MFT','MOVEit / MFT',50],['shf','SHF','ShareFile',30],['chef','CHEF','Chef',70],['ui','UI','Telerik / Kendo UI',25],['net','NET','WhatsUp Gold / Flowmon',35]].map(([id,short,name,deal])=>({id,short,name,deal}));
 const AFF={
