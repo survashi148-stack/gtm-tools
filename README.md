@@ -1,6 +1,6 @@
 # GTM tools
 
-Demos and analysis by Urvashi Sharma. Prototypes and personal projects.
+Demos and analysis by Urvashi Sharma. Sales tools and personal projects.
 
 - [Savings calculator](https://survashi148-stack.github.io/gtm-tools/savings-calculator.html)
 - [ShareFile and MOVEit decision tree](https://survashi148-stack.github.io/gtm-tools/decision-tree.html)
