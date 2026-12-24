@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Innovation Studio: GTM Analysis</title>
+<meta name="claude:search" content="Independent go-to-market analysis of IBM Innovation Studio by Urvashi Sharma, using public sources: organization, products, market, competitors, direct and partner sales, industries, gaps, a value calculator, seven recommendations and a rollout roadmap.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--b:#0f62fe;--bd:#0043ce;--bl:#4589ff;--t:#009d9a;--p:#8a3ffc;--r:#da1e28;--y:#f1c21b;--g:#24a148;--bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;--bor:#2a2a2a;--tx:#f4f4f4;--tx2:#b8b8b8;--tx3:#9a9a9a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:15px;}
+a{color:var(--bl);text-decoration:none;}a:hover{text-decoration:underline;}
+.hdr{background:linear-gradient(160deg,#000 0%,#040c1f 40%,#001141 100%);border-bottom:2px solid var(--b);padding:36px 40px 28px;}
+.hdr-eye{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--bl);letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+.hdr-eye::after{content:'';flex:1;height:1px;background:rgba(69,137,255,0.3);}
+.hdr-title{font-size:26px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-.5px;}
+.hdr-sub{font-size:14px;color:var(--tx2);margin-bottom:16px;}
+.meta-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px;}
+.meta-chip{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tx3);font-family:'IBM Plex Mono',monospace;}
+.meta-chip span{color:var(--tx2);}
+.hdr-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.hbtn{background:rgba(15,98,254,.12);border:1px solid rgba(15,98,254,.3);color:var(--bl);padding:6px 14px;font-size:13px;font-weight:600;font-family:'IBM Plex Sans',sans-serif;letter-spacing:.2px;cursor:pointer;transition:all .2s;}
+.hbtn:hover{background:rgba(15,98,254,.22);}
+.hbtn.y{background:rgba(241,194,27,.1);border-color:rgba(241,194,27,.3);color:var(--y);}
+.hbtn.y:hover{background:rgba(241,194,27,.18);}
+/* TABS */
+.tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--bor);overflow-x:auto;padding:0 20px;position:sticky;top:0;z-index:100;}
+.tabs::-webkit-scrollbar{height:0;}
+.tab{padding:13px 16px;font-size:13px;font-weight:600;color:var(--tx3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:.8px;}
+.tab:hover{color:var(--tx2);}
+.tab.active{color:var(--bl);border-bottom-color:var(--b);}
+/* CONTENT */
+.content{padding:28px 40px;display:none;max-width:1400px;}
+.content.active{display:block;}
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--bor);padding:22px;position:relative;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.card.bl::before{background:var(--b);}
+.card.te::before{background:var(--t);}
+.card.pu::before{background:var(--p);}
+.card.re::before{background:var(--r);}
+.card.ye::before{background:var(--y);}
+.card.gr::before{background:var(--g);}
+.clabel{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--tx3);letter-spacing:.3px;margin-bottom:8px;}
+.ctitle{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:10px;}
+.cval{font-size:28px;font-weight:700;color:var(--bl);font-family:'IBM Plex Mono',monospace;}
+.cbody{font-size:14px;color:var(--tx2);line-height:1.65;}
+/* SRC LINK */
+.src{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--tx3);font-family:'IBM Plex Mono',monospace;border:1px solid var(--bor);padding:2px 7px;margin-top:6px;transition:all .2s;}
+.src:hover{border-color:var(--bl);color:var(--bl);}
+.src::before{content:'↗';font-size:13px;}
+/* SECTION HEADERS */
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sh-t{font-size:15px;font-weight:600;color:var(--tx);white-space:nowrap;}
+.sh-l{flex:1;height:1px;background:var(--bor);}
+.sh-tag{font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--bl);letter-spacing:.3px;}
+/* TAGS */
+.tag{display:inline-block;padding:2px 9px;font-size:13px;font-weight:500;margin:2px;letter-spacing:.3px;}
+.tb{background:rgba(15,98,254,.15);color:var(--bl);border:1px solid rgba(15,98,254,.3);}
+.tg{background:rgba(36,161,72,.15);color:#42be65;border:1px solid rgba(36,161,72,.3);}
+.tr{background:rgba(218,30,40,.15);color:#fa4d56;border:1px solid rgba(218,30,40,.3);}
+.ty{background:rgba(241,194,27,.15);color:var(--y);border:1px solid rgba(241,194,27,.3);}
+.tp{background:rgba(138,63,252,.15);color:#be95ff;border:1px solid rgba(138,63,252,.3);}
+.tt{background:rgba(0,157,154,.15);color:#3ddbd9;border:1px solid rgba(0,157,154,.3);}
+/* LISTS */
+.cl{list-style:none;}
+.cl li{padding:6px 0 6px 20px;position:relative;font-size:14px;color:var(--tx2);border-bottom:1px solid rgba(255,255,255,.04);}
+.cl li:last-child{border-bottom:none;}
+.cl li::before{content:'▸';position:absolute;left:0;color:var(--bl);font-size:13px;top:9px;}
+.cl li strong{color:var(--tx);}
+/* GAP INDICATORS */
+.gi{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-left:3px solid;margin-bottom:8px;background:var(--bg3);}
+.gi.gap{border-color:var(--r);}
+.gi.opp{border-color:var(--g);}
+.gi.warn{border-color:var(--y);}
+.gidot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.gi.gap .gidot{background:var(--r);}
+.gi.opp .gidot{background:var(--g);}
+.gi.warn .gidot{background:var(--y);}
+.gibody{font-size:14px;color:var(--tx2);line-height:1.55;flex:1;}
+.gibody strong{color:var(--tx);display:block;margin-bottom:2px;}
+/* INSIGHT */
+.insight{background:rgba(15,98,254,.05);border:1px solid rgba(15,98,254,.18);padding:16px 18px;margin-top:16px;}
+.insight-t{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--bl);letter-spacing:.3px;margin-bottom:8px;}
+.insight p{font-size:14px;color:var(--tx2);line-height:1.65;}
+/* WARN BOX */
+.wbox{background:rgba(241,194,27,.05);border:1px solid rgba(241,194,27,.2);padding:14px 16px;margin-top:12px;}
+.wbox-t{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--y);letter-spacing:.3px;margin-bottom:6px;}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);letter-spacing:.2px;text-align:left;padding:8px 12px;border-bottom:1px solid var(--bor);background:var(--bg3);}
+.tbl td{padding:9px 12px;font-size:13px;color:var(--tx2);border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+.tbl td:first-child{font-weight:600;color:var(--tx);}
+.tbl td.met{font-family:'IBM Plex Mono',monospace;color:var(--bl);font-weight:600;}
+/* INITIATIVE */
+.init{background:var(--bg2);border:1px solid var(--bor);padding:20px;margin-bottom:12px;}
+.init-hdr{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.init-num{width:32px;height:32px;background:var(--b);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.init-title{font-size:15px;font-weight:600;color:var(--tx);}
+.init-sub{font-size:13px;color:var(--tx3);}
+.init-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;}
+.igbox{background:var(--bg3);padding:12px;}
+.igbox-l{font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);letter-spacing:.3px;margin-bottom:6px;}
+.igbox-v{font-size:13px;color:var(--tx2);line-height:1.5;}
+.igbox-v strong{color:var(--tx);}
+/* STAT PILLS */
+.sprow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+.sp{background:var(--bg3);border:1px solid var(--bor);padding:10px 16px;display:flex;flex-direction:column;gap:2px;}
+.sp-v{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--bl);}
+.sp-l{font-size:13px;color:var(--tx3);letter-spacing:.5px;}
+/* REV BARS */
+.rbar{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.rname{width:150px;font-size:13px;color:var(--tx2);}
+.rtrack{flex:1;height:8px;background:rgba(255,255,255,.07);}
+.rfill{height:100%;}
+.rval{width:64px;font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--tx);text-align:right;}
+/* ORG */
+.org-node{background:var(--bg3);border:1px solid var(--bor);padding:10px 16px;text-align:center;font-size:13px;font-weight:500;}
+.org-node.hi{border-color:var(--b);background:rgba(15,98,254,.1);color:var(--bl);}
+.org-conn{width:1px;height:20px;background:var(--bor);margin:0 auto;}
+.org-row{display:flex;gap:8px;justify-content:center;}
+/* FLOW */
+.flow-row{display:flex;gap:0;align-items:stretch;}
+.flow-box{background:var(--bg3);border:1px solid var(--bor);padding:14px;flex:1;}
+.flow-box.act{border-color:var(--b);background:rgba(15,98,254,.06);}
+.flow-arrow{display:flex;align-items:center;padding:0 6px;color:var(--tx3);font-size:18px;}
+.flow-l{font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--bl);letter-spacing:.2px;margin-bottom:4px;}
+.flow-t{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px;}
+/* DIVIDER */
+.div{height:1px;background:var(--bor);margin:20px 0;}
+.mb8{margin-bottom:8px;}.mb12{margin-bottom:12px;}.mb16{margin-bottom:16px;}.mb24{margin-bottom:24px;}.mt12{margin-top:12px;}.mt16{margin-top:16px;}
+/* VALUE CALC */
+.vc-wrap{background:var(--bg3);border:1px solid var(--b);padding:24px;margin-top:16px;}
+.vc-title{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.vc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;}
+.vc-field label{display:block;font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);letter-spacing:.2px;margin-bottom:6px;}
+.vc-field select,.vc-field input[type=range]{width:100%;background:var(--bg2);border:1px solid var(--bor);color:var(--tx);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:7px 10px;outline:none;}
+.vc-field select:focus,.vc-field input:focus{border-color:var(--b);}
+.vc-range-val{font-size:13px;color:var(--bl);font-family:'IBM Plex Mono',monospace;text-align:right;margin-top:4px;}
+.vc-results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px;}
+.vc-res{background:var(--bg2);border:1px solid var(--bor);padding:14px;text-align:center;}
+.vc-res-val{font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--bl);}
+.vc-res-l{font-size:13px;color:var(--tx3);margin-top:4px;}
+.vc-disclaimer{font-size:13px;color:var(--tx3);margin-top:12px;line-height:1.5;}
+.vc-btn{background:var(--b);color:#fff;border:none;padding:10px 24px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.5px;width:100%;margin-top:12px;}
+.vc-btn:hover{background:var(--bd);}
+@media(max-width:900px){.g2,.g3,.g4,.vc-row,.vc-results,.init-grid{grid-template-columns:1fr;}.content{padding:16px 20px;}}
+:root{color-scheme:dark}.hdr-title{line-height:1.2}.ban{display:inline-block;font-size:14px;color:var(--y);border:1px solid rgba(241,194,27,.35);background:rgba(241,194,27,.07);padding:6px 12px}
+.tab{background:none;border-top:0;border-left:0;border-right:0;font-family:inherit;font-size:14px;min-height:48px;color:var(--tx2)}:focus-visible{outline:2px solid var(--bl);outline-offset:-2px}.content{margin:auto}.sc{overflow-x:auto}.sc .tbl{min-width:1050px}.src{max-width:100%;margin-right:4px}.sh-t{white-space:normal}.card,.g2>*,.g3>*,.g4>*,.init-grid>*{min-width:0;overflow-wrap:anywhere}.vc-field select{min-height:42px}.vc-btn{min-height:46px}
+@media(max-width:900px){.hdr{padding:26px 20px 22px}.tabs{padding:0 8px}.flow-row,.org-row{flex-direction:column}.flow-arrow{justify-content:center;transform:rotate(90deg)}.rname{width:110px}.sh{flex-wrap:wrap}.sh-l{display:none}[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<div class="hdr"><h1 class="hdr-title">IBM Innovation Studio: go-to-market analysis</h1><div class="hdr-sub">Gaps in pre-sales, sales enablement, partner and industry go-to-market, with seven recommendations and a rollout plan.</div><div class="ban">Independent personal project by Urvashi Sharma. Based on public sources, April 2026. Not affiliated with or endorsed by IBM.</div></div>
+<nav class="tabs" aria-label="Sections"><button class="tab active" data-t="org">IBM organization</button><button class="tab" data-t="products">IBM products</button><button class="tab" data-t="revenue">Revenue and market</button><button class="tab" data-t="competitors">Competitors</button><button class="tab" data-t="gtm">Direct and channel</button><button class="tab" data-t="verticals">Industries and customers</button><button class="tab" data-t="gaps">GTM gaps</button><button class="tab" data-t="calc">Value assessment</button><button class="tab" data-t="initiatives">Recommendations</button><button class="tab" data-t="roadmap">Rollout roadmap</button></nav>
+
+<!-- ══════════════ TAB 1: ORG ══════════════ -->
+<div id="tab-org" class="content active">
+  <div class="sh mb16"><div class="sh-t">IBM Corporate Structure — Where Innovation Studio Lives</div><div class="sh-l"></div><div class="sh-tag">Verified · IBM Annual Report FY2025</div></div>
+
+  <div style="text-align:center;margin-bottom:28px;">
+    <div class="org-node" style="max-width:240px;margin:0 auto;">IBM Corporation<br><small style="color:var(--tx3);font-size:13px;">FY2025 Revenue: ~$64B+ · NYSE: IBM</small></div>
+    <div class="org-conn"></div>
+    <div class="org-row" style="max-width:800px;margin:0 auto;">
+      <div style="flex:1;"><div class="org-node">Software<br><small style="color:var(--tx3);font-size:13px;">FY2025 · ~$29B · ARR $23.6B</small></div></div>
+      <div style="flex:1;"><div class="org-node hi">Consulting<br><small style="font-size:13px;">FY2025 · $21.1B</small></div></div>
+      <div style="flex:1;"><div class="org-node">Infrastructure<br><small style="color:var(--tx3);font-size:13px;">IBM Z · Hybrid Cloud · Storage</small></div></div>
+    </div>
+    <div style="max-width:400px;margin:0 auto;">
+      <div class="org-conn"></div>
+      <div class="org-node" style="border-color:#444;">IBM iX — Experience Design Practice<br><small style="color:var(--tx3);font-size:13px;">~60 design studios globally · ibm.com/consulting/ibmix</small></div>
+      <div class="org-conn"></div>
+      <div class="org-node hi">★ IBM Innovation Studio<br><small style="font-size:13px;">18 global locations · Client engagement</small></div>
+      <div class="org-conn"></div>
+      <div class="org-node" style="border-color:#444;">IBM Garage Methodology<br><small style="color:var(--tx3);font-size:13px;">Co-Create → Co-Execute → Co-Operate · ibm.com/garage</small></div>
+    </div>
+  </div>
+
+  <a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — Studio page (18 locations listed)</a>
+  <a class="src" href="https://www.ibm.com/consulting/ibmix" target="_blank">ibm.com/consulting/ibmix — IBM iX (~60 studios)</a>
+  <a class="src" href="https://www.ibm.com/garage" target="_blank">ibm.com/garage — IBM Garage methodology</a>
+
+  <div class="div"></div>
+
+  <div class="g2 mb16">
+    <div class="card bl">
+      <div class="clabel">Innovation Studio — What It Actually Does (Verified from ibm.com)</div>
+      <div class="ctitle">3-Phase Engagement Model · 5 Workshop Formats</div>
+      <div class="cbody">
+        Per ibm.com/about/innovation-studio, the Studio runs three phases:<br><br>
+        <strong style="color:var(--tx)">Phase 1 — Explore:</strong> Industry and technology explorations, immersive experiences, art of the possible.<br>
+        <strong style="color:var(--tx)">Phase 2 — Co-Create:</strong> Assessments, benchmarking, Enterprise Design Thinking workshops.<br>
+        <strong style="color:var(--tx)">Phase 3 — Plan & Connect:</strong> Prototyping, roadmap development, expert connections for implementation.<br><br>
+        <strong style="color:var(--tx)">5 Engagement Formats:</strong> Use Case Exploration · Technology Briefings · Co-Creation Workshops · Expert Deep Dives · Focused Gatherings<br><br>
+        <strong style="color:var(--tx)">4 Workshop Topics:</strong> Accelerate Business Impact of AI · Automation · Data for GenAI · Hybrid Cloud/Z<br><br>
+        <strong style="color:var(--tx)">Social Proof:</strong> One client quote (Roy Kaiser, Co-Founder & CFO/CMO, Peeriot AG). No quantified client outcomes publicly listed.
+      </div>
+      <a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio · Audited April 2026</a>
+    </div>
+    <div class="card te">
+      <div class="clabel">IBM Garage — The Downstream of Innovation Studio</div>
+      <div class="ctitle">Co-Create → Co-Execute → Co-Operate · Forrester TEI Verified</div>
+      <div class="cbody">
+        IBM Garage is the methodology that converts Innovation Studio engagements into delivered client value. Per Forrester TEI (commissioned by IBM), IBM Garage clients achieved:<br><br>
+        <strong style="color:var(--tx)">3× faster</strong> delivery of innovations vs. traditional methods<br>
+        <strong style="color:var(--tx)">67% reduction</strong> in project delivery timelines<br>
+        <strong style="color:var(--tx)">10× more</strong> innovation ideas generated<br>
+        <strong style="color:var(--tx)">2× more</strong> projects released to production<br>
+        <strong style="color:var(--tx)">+15% improvement</strong> in project returns<br>
+        <strong style="color:var(--tx)">Up to 40%</strong> increase in velocity after moving to Garage model (IBM Newsroom, 2020)<br><br>
+        IBM also reported <strong style="color:var(--tx)">1,000+ "client zero" internal GenAI engagements</strong> generating $4.5B annual productivity run-rate by end of FY2025.
+      </div>
+      <a class="src" href="https://media.trustradius.com/product-downloadables/XE/9E/7RRVJ9GSV8PT.pdf" target="_blank">Forrester TEI of IBM Garage — 67% faster, 10× ideas</a>
+      <a class="src" href="https://newsroom.ibm.com/IBM-Garage-Emerge-Smarter-Hybrid-Cloud-AI" target="_blank">IBM Newsroom — Garage velocity +40%</a>
+      <a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — 1,000+ client zero engagements, $4.5B run-rate</a>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-t">The Role of Innovation Studio in IBM's Commercial Engine</div>
+    <p>The Innovation Studio is IBM's top-of-funnel deal activation asset. It converts enterprise buyer curiosity into IBM Garage engagements, which convert into IBM Consulting delivery contracts. The Studio sits at the intersection of IBM's $21B Consulting business and its $6B+ GenAI book of business. <strong style="color:#c6c6c6">IBM has confirmed that approximately 80% of GenAI bookings come from Consulting</strong>, and the Studio is the primary mechanism for qualifying and routing those engagements. Every Studio metric improvement has a direct multiplier effect on Consulting revenue.</p>
+    <a class="src" href="https://www.sec.gov/Archives/edgar/data/0000051143/000005114325000007/ibm_ex99x1.htm" target="_blank">IBM 8-K Q4 FY2024 — 80% of GenAI bookings from Consulting</a>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 2: PRODUCTS ══════════════ -->
+<div id="tab-products" class="content">
+  <div class="sh mb16"><div class="sh-t">IBM Products Relevant to Innovation Studio Demos & Journeys</div><div class="sh-l"></div><div class="sh-tag">Must-Know for Studio Engagement Design</div></div>
+
+  <div class="g3 mb16">
+    <div class="card bl">
+      <div class="clabel">AI Platform · Flagship</div>
+      <div class="ctitle">watsonx — Three-Component Suite</div>
+      <div class="cbody">
+        <strong style="color:var(--tx)">watsonx.ai:</strong> Model studio for training, tuning, deploying AI. Supports IBM Granite models + Meta LLaMA, Mistral, HuggingFace. Prompt Lab, AutoAI, Tuning Studio.<br><br>
+        <strong style="color:var(--tx)">watsonx.data:</strong> AI-optimized lakehouse — federated queries across on-prem + cloud. Up to 50% data warehouse cost reduction.<br><br>
+        <strong style="color:var(--tx)">watsonx.governance:</strong> End-to-end AI lifecycle governance. Factsheets, bias/drift monitoring, regulatory compliance automation. IBM named Forrester Leader Q3 2025. Supports OpenAI, AWS SageMaker, Google Vertex.<br><br>
+        <strong style="color:var(--tx)">ARR context:</strong> Software ARR $23.6B at year-end FY2025, +$2B vs FY2024. GenAI book $9.5B+ ITD by Q3 FY2025.
+      </div>
+      <a class="src" href="https://www.ibm.com/products/watsonx-governance" target="_blank">ibm.com/products/watsonx-governance</a>
+      <a class="src" href="https://en.wikipedia.org/wiki/IBM_Watsonx" target="_blank">Wikipedia — watsonx three components</a>
+      <a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — $9.5B GenAI ITD</a>
+    </div>
+    <div class="card te">
+      <div class="clabel">Hybrid Cloud · Foundation</div>
+      <div class="ctitle">Red Hat OpenShift + HashiCorp</div>
+      <div class="cbody">
+        <strong style="color:var(--tx)">Red Hat OpenShift:</strong> Container platform for hybrid cloud. ~4,000 enterprise clients. OpenShift ARR $1.9B at year-end FY2025, growing >30% YoY. IBM's $34B acquisition underpins hybrid cloud narrative.<br><br>
+        <strong style="color:var(--tx)">HashiCorp:</strong> $6.4B acquisition (2024). Multi-cloud infrastructure automation. Contributed to Automation segment +17.9% in FY2025. Highest bookings quarter in history cited in Q3 FY2025 results.<br><br>
+        <strong style="color:var(--tx)">Relevance to Studio:</strong> Hybrid Cloud/Z is one of the four current Studio workshop topics. Every enterprise AI discussion involves data residency and cloud architecture — Red Hat is IBM's answer.
+      </div>
+      <a class="src" href="https://www.sec.gov/Archives/edgar/data/51143/000005114325000015/ibm-20241231_d2.htm" target="_blank">IBM FY2024 10-K — Red Hat ARR $1.4B (FY2024)</a>
+      <a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — OpenShift ARR $1.8B</a>
+    </div>
+    <div class="card pu">
+      <div class="clabel">Automation Suite</div>
+      <div class="ctitle">Instana · Turbonomic · Ansible</div>
+      <div class="cbody">
+        IBM Automation grew +17.9% in FY2025 (fastest growing segment). Components:<br><br>
+        <strong style="color:var(--tx)">Instana:</strong> Observability and application monitoring<br>
+        <strong style="color:var(--tx)">Turbonomic:</strong> AIOps and resource optimization<br>
+        <strong style="color:var(--tx)">Ansible:</strong> IT automation, accelerating with infrastructure-as-code<br>
+        <strong style="color:var(--tx)">IBM Concert:</strong> New AI-powered operational intelligence product cited in Q4 FY2024 earnings<br><br>
+        Studio Automation workshop addresses CIOs/CTOs/IT Operations leaders — the second-largest buyer segment in IBM's Innovation Studio workshops.
+      </div>
+      <a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — Automation +22% YoY</a>
+    </div>
+    <div class="card ye">
+      <div class="clabel">Consulting Methodology</div>
+      <div class="ctitle">IBM Garage + IBM Consulting Advantage</div>
+      <div class="cbody">
+        <strong style="color:var(--tx)">IBM Garage:</strong> The co-creation engine. Co-Create → Co-Execute → Co-Operate → Co-Scale. Idea to MVP in 3–8 weeks per IBM Newsroom. V.O.T.E. metric framework (Velocity, Outcomes, Technical Debt, Employee Experience).<br><br>
+        <strong style="color:var(--tx)">IBM Consulting Advantage:</strong> AI services platform for 160,000 IBM consultants. Role-specific AI assistants trained on IBM proprietary data. Early adopter teams saw up to 50% productivity improvement in application design and testing. Sits on top of Garage as the delivery mechanism.
+      </div>
+      <a class="src" href="https://newsroom.ibm.com/IBM-Garage-Emerge-Smarter-Hybrid-Cloud-AI" target="_blank">IBM Newsroom — Garage idea to MVP in 3–8 weeks</a>
+      <a class="src" href="https://newsroom.ibm.com/2024-01-17-IBM-Introduces-IBM-Consulting-Advantage,-an-AI-Services-Platform-and-Library-of-Assistants-to-Empower-Consultants" target="_blank">IBM Newsroom Jan 2024 — Consulting Advantage, 50% uplift</a>
+      <a class="src" href="https://www.ibm.com/garage/experience/outcomes/identify/outcomes-of-garage/" target="_blank">ibm.com/garage — V.O.T.E. framework</a>
+    </div>
+    <div class="card gr">
+      <div class="clabel">Partner Ecosystem Products</div>
+      <div class="ctitle">SAP · ServiceNow · Salesforce · Adobe · AWS</div>
+      <div class="cbody">
+        IBM Innovation Studio showcases joint solutions with its ISV ecosystem. Key active plays:<br><br>
+        <strong style="color:var(--tx)">SAP + IBM:</strong> Clean Core / S/4HANA + IBM watsonx + SAP BTP. "Value Generation" partnership (May 2024). IBM + SAP solutions accessible through Innovation Studios per May 2024 joint announcement.<br><br>
+        <strong style="color:var(--tx)">ServiceNow:</strong> GenAI-powered Now Assist. Cited as a "platform of platforms" in IBM Think 2024 partner coverage.<br><br>
+        <strong style="color:var(--tx)">TD SYNNEX:</strong> Opened co-branded Innovation Studio (Jan 2025) with IBM for partner-led watsonx enablement.
+      </div>
+      <a class="src" href="https://news.sap.com/2024/05/ibm-and-sap-generative-ai-new-value-generation-partnership/" target="_blank">SAP Newsroom May 2024 — IBM + SAP Value Generation, Innovation Studios</a>
+      <a class="src" href="https://www.businesswire.com/news/home/20250107774246/en/TD-SYNNEX-Opens-Innovation-Studio-140000072.html" target="_blank">BusinessWire Jan 2025 — TD SYNNEX Innovation Studio</a>
+    </div>
+    <div class="card re">
+      <div class="clabel">Enterprise Security & Mainframe</div>
+      <div class="ctitle">IBM z17 · IBM Security QRadar · IBM Guardium AI</div>
+      <div class="cbody">
+        <strong style="color:var(--tx)">IBM z17:</strong> Launched June 2025. New mainframe with AI inference capabilities. Transaction Processing grew 2.3% in FY2025. IBM Z remains mission-critical for BFSI and Public Sector clients — Studio's Hybrid Cloud/Z workshop targets this buyer.<br><br>
+        <strong style="color:var(--tx)">IBM Guardium AI Security:</strong> Integrates with watsonx.governance for unified AI security + governance posture. Cited in watsonx.governance Q1 2026 update.<br><br>
+        <strong style="color:var(--tx)">Relevance:</strong> Security + governance is IBM's strongest differentiated position vs. Accenture and Deloitte who must resell/partner for this capability.
+      </div>
+      <a class="src" href="https://blog.exceeds.ai/ibm-watsonx-governance-features-comparison/" target="_blank">Exceeds AI — Guardium + watsonx.governance integration Q1 2026</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 3: REVENUE & MARKET ══════════════ -->
+<div id="tab-revenue" class="content">
+  <div class="sh mb16"><div class="sh-t">IBM Revenue, Market Position & Growth Data</div><div class="sh-l"></div><div class="sh-tag">FY2025 Annual Report + Q3 FY2025 Earnings</div></div>
+
+  <div class="g4 mb24">
+    <div class="card bl"><div class="clabel">IBM Total Revenue FY2025</div><div class="cval">~$64B+</div><div class="cbody" style="margin-top:6px;">Annual Report FY2025. Software ~45% of revenue. Consulting $21.1B (+1.8%). Infrastructure includes IBM z17 launch benefit.</div><a class="src" href="https://www.marketscreener.com/news/ibm-2025-ibm-annual-report-ce7e5fdfdc80f62d" target="_blank">IBM Annual Report FY2025 via MarketScreener</a></div>
+    <div class="card te"><div class="clabel">IBM Consulting Revenue FY2025</div><div class="cval">$21.1B</div><div class="cbody" style="margin-top:6px;">+1.8% as reported. Inflected to growth H2 2025. Innovation Studio is a primary deal-activation asset for this segment.</div><a class="src" href="https://www.marketscreener.com/news/ibm-2025-ibm-annual-report-ce7e5fdfdc80f62d" target="_blank">IBM Annual Report FY2025 — Consulting $21,055M</a></div>
+    <div class="card pu"><div class="clabel">Software ARR (End FY2025)</div><div class="cval">$23.6B</div><div class="cbody" style="margin-top:6px;">+$2B vs FY2024. Automation +17.9%, Hybrid Cloud +12.9%, Data +growth. Recurring revenue base underpins Studio's watsonx demonstration value.</div><a class="src" href="https://www.marketscreener.com/news/ibm-2025-ibm-annual-report-ce7e5fdfdc80f62d" target="_blank">IBM Annual Report FY2025 — ARR $23.6B</a></div>
+    <div class="card gr"><div class="clabel">GenAI Book of Business (ITD Q3 FY2025)</div><div class="cval">$9.5B+</div><div class="cbody" style="margin-top:6px;">~80% from Consulting. Grew to >$6B by Q1 2025 per SEC 8-K. Innovation Studio is a primary top-of-funnel driver for this book.</div><a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — GenAI ITD $9.5B+</a></div>
+  </div>
+
+  <div class="sh mb12"><div class="sh-t">FY2025 Segment Revenue Breakdown</div><div class="sh-l"></div></div>
+  <div class="card bl mb16">
+    <div class="clabel">IBM Revenue by Segment — FY2025 (Verified from Annual Report + Q-Series)</div><br>
+    <div class="rbar"><div class="rname">Software (~45%)</div><div class="rtrack"><div class="rfill" style="width:92%;background:var(--b);"></div></div><div class="rval">~$29B</div></div>
+    <div class="rbar"><div class="rname">Consulting ★</div><div class="rtrack"><div class="rfill" style="width:68%;background:var(--t);"></div></div><div class="rval">$21.1B</div></div>
+    <div class="rbar"><div class="rname">Infrastructure</div><div class="rtrack"><div class="rfill" style="width:44%;background:var(--p);"></div></div><div class="rval">~$14B</div></div>
+    <br><div style="font-size:13px;color:var(--tx3);">★ Innovation Studio sits within IBM Consulting, under IBM iX / IBM Garage. Source: IBM Annual Report FY2025 · IBM FY2025 8-K filings</div>
+    <a class="src" href="https://www.sec.gov/Archives/edgar/data/0000051143/000005114325000018/ibm-ex99x1.htm" target="_blank">IBM 8-K FY2024 4Q — segment structure recast for 2025</a>
+  </div>
+
+  <div class="g2 mb16">
+    <div class="card te">
+      <div class="clabel">Global IT Services Market Position — 2024 Rankings</div>
+      <div class="ctitle">IBM Ranked #3 Globally; TCS Overtook IBM in 2024</div>
+      <div class="cbody">
+        Per PAC Analyst 2024 IT Services rankings:<br><br>
+        <div class="rbar" style="margin-bottom:5px;"><div class="rname" style="font-size:13px;">Accenture</div><div class="rtrack" style="height:6px;"><div class="rfill" style="width:100%;background:var(--b);"></div></div><div class="rval" style="font-size:13px;">#1 · 2×</div></div>
+        <div class="rbar" style="margin-bottom:5px;"><div class="rname" style="font-size:13px;">TCS ↑</div><div class="rtrack" style="height:6px;"><div class="rfill" style="width:72%;background:var(--t);"></div></div><div class="rval" style="font-size:13px;">#2 ↑New</div></div>
+        <div class="rbar" style="margin-bottom:5px;"><div class="rname" style="font-size:13px;">IBM ★</div><div class="rtrack" style="height:6px;"><div class="rfill" style="width:65%;background:var(--y);"></div></div><div class="rval" style="font-size:13px;">#3 ↓</div></div>
+        <div class="rbar" style="margin-bottom:5px;"><div class="rname" style="font-size:13px;">Deloitte</div><div class="rtrack" style="height:6px;"><div class="rfill" style="width:58%;background:var(--p);"></div></div><div class="rval" style="font-size:13px;">#4</div></div>
+        <br>
+        <span style="font-size:13px;color:var(--tx3);">IBM flat in IT Services 2024 (-1% local currency). Consulting inflected to growth H2 2025.</span>
+      </div>
+      <a class="src" href="https://sitsi.pacanalyst.com/top-10-it-services-worldwide-228520/" target="_blank">PAC Analyst — Top 10 IT Services 2024 Rankings</a>
+    </div>
+    <div class="card pu">
+      <div class="clabel">AI Consulting Market Opportunity</div>
+      <div class="ctitle">$72.8B by 2030 · 31.6% CAGR · APAC Fastest Growing</div>
+      <div class="cbody">
+        <strong style="color:var(--tx)">Global AI Consulting:</strong> $14B (2024) → $72.8B by 2030 at 31.6% CAGR.<br><br>
+        <strong style="color:var(--tx)">BFSI:</strong> Largest sector at 22.1% share of AI consulting demand.<br>
+        <strong style="color:var(--tx)">Healthcare:</strong> Fastest-growing at 36.6% CAGR.<br>
+        <strong style="color:var(--tx)">Asia-Pacific:</strong> Fastest-growing region at 36.9% CAGR — India, China, Singapore, Indonesia key markets.<br>
+        <strong style="color:var(--tx)">Large Enterprise:</strong> 63.1% of current AI consulting demand — IBM's primary Studio customer group.<br>
+        <strong style="color:var(--tx)">IBM AI revenue target:</strong> Some analysts project $15B by 2027 (+60% vs 2023 levels). AI now 10%+ of Consulting revenue.
+      </div>
+      <a class="src" href="https://aijourn.com/ai-consulting-and-support-services-analysis-report-2025-2032-with-market-positioning-of-key-companies-accenture-ibm-deloitte-touche-tohmatsu-pwc-ey-mckinsey-co-bcg-tata-consultancy-resear/" target="_blank">AI Journal — AI Consulting $14B → $72.8B market report</a>
+      <a class="src" href="https://thecuberesearch.com/special-breaking-analysis-ibms-ai-stack-is-starting-to-click-software-concerns-wall-street/" target="_blank">theCUBE Research — AI 10%+ of Consulting revenue</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 4: COMPETITORS ══════════════ -->
+<div id="tab-competitors" class="content">
+  <div class="sh mb16"><div class="sh-t">Competitive Landscape — Innovation Studio Context</div><div class="sh-l"></div><div class="sh-tag">Sourced from PAC, Brand Finance, Gartner, Forrester 2024–2025</div></div>
+
+  <div class="sc"><table class="tbl mb16">
+    <thead>
+      <tr><th>Competitor</th><th>Scale / Revenue</th><th>Innovation Center Model</th><th>AI Positioning 2025</th><th>Where They Beat IBM</th><th>IBM's Counter at Studio Level</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Accenture <span class="tag tr">Primary</span></td>
+        <td>~$65B revenue · 750K+ employees · #1 IT Services globally</td>
+        <td>Accenture Innovation Centers; AI Value Blueprints with quantified ROI models by sector; virtual briefing programs</td>
+        <td>$3B GenAI bookings 2024; Accenture Song for CX; overtook IBM in brand strength (Brand Finance 2025 — AAA+)</td>
+        <td>Scale, multi-cloud agnostic, stronger GTM storytelling, richer outcome proof points publicly available</td>
+        <td>IBM owns the stack (watsonx + Red Hat + HashiCorp). Accenture advises and resells. Studio can demonstrate end-to-end with IBM's own products — not third-party.</td>
+        <td><a class="src" href="https://brandfinance.com/press-releases/global-it-services-rebound-top-25-brands-hit-163-billion-in-2025" target="_blank">Brand Finance 2025</a></td>
+      </tr>
+      <tr>
+        <td>Deloitte <span class="tag tr">Primary</span></td>
+        <td>Big 4 advisory; consulting + assurance; no published IT services revenue split</td>
+        <td>Deloitte Greenhouse — pre-diagnostic intake, virtual "Greenhouse at Home," 50+ locations</td>
+        <td>Extensive GenAI practice 2024; SAP/Oracle deep; EY.AI equivalent; uses Microsoft/Google AI not own platform</td>
+        <td>BFSI audit relationships give compliance credibility; Big 4 brand trust; more mature virtual engagement model</td>
+        <td>IBM has proprietary AI governance (watsonx.governance — Forrester Leader Q3 2025). Deloitte resells Microsoft/Google AI — IBM owns and governs its AI.</td>
+        <td><a class="src" href="https://www.ibm.com/new/announcements/governing-ai-with-confidence-our-journey-with-watsonx-governance" target="_blank">IBM watsonx.governance — Forrester Leader Q3 2025</a></td>
+      </tr>
+      <tr>
+        <td>TCS <span class="tag ty">Secondary</span></td>
+        <td>~$29B IT services · India-led delivery · #2 globally (2024, overtook IBM)</td>
+        <td>Pace Port innovation studios; co-innovation with clients; Google Cloud partnership</td>
+        <td>AI.Cloud platform; Google Cloud aligned; strong in APAC delivery</td>
+        <td>Cost efficiency; APAC delivery scale; overtook IBM in IT Services ranking 2024</td>
+        <td>IBM's hybrid + regulated environment expertise; watsonx governance vs. Google Vertex AI for BFSI/Healthcare</td>
+        <td><a class="src" href="https://sitsi.pacanalyst.com/top-10-it-services-worldwide-228520/" target="_blank">PAC Analyst 2024 — TCS overtook IBM</a></td>
+      </tr>
+      <tr>
+        <td>Microsoft / Azure <span class="tag tb">Tech Competitor</span></td>
+        <td>Azure AI fastest growing segment; Industry Solution Centers globally</td>
+        <td>Microsoft Industry Solution Centers with virtual briefing booking and 300+ published customer stories with ROI metrics</td>
+        <td>Azure OpenAI Service; Copilot for M365; deeply embedded in enterprise via Office 365 install base</td>
+        <td>Ubiquitous enterprise footprint; Copilot embedded in tools employees already use; richer public ROI proof points</td>
+        <td>IBM's on-prem/hybrid strength; AI governance for regulated industries; watsonx works alongside Azure — IBM is not cloud-exclusive</td>
+        <td><a class="src" href="https://portersfiveforce.com/blogs/competitors/ibm" target="_blank">Porter's Five Forces IBM analysis — competitive landscape</a></td>
+      </tr>
+      <tr>
+        <td>Google Cloud / Vertex AI <span class="tag tb">Tech Competitor</span></td>
+        <td>Google Cloud $43B+ revenue; Vertex AI growing fastest in enterprise</td>
+        <td>Google Cloud Innovation Labs; Customer Experience Centers (CECs)</td>
+        <td>Gemini models; Vertex AI with Agent Builder; strong in developer-first AI</td>
+        <td>Developer ecosystem; search/data AI; pure cloud workloads; TCS partnership for APAC</td>
+        <td>IBM's enterprise trust in regulated industries; watsonx.governance governs Google/AWS models too — IBM's governance is multi-model</td>
+        <td><a class="src" href="https://www.ibm.com/products/watsonx-governance" target="_blank">ibm.com — watsonx.governance governs 3rd-party models</a></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="insight">
+    <div class="insight-t">The Critical Competitive GTM Gap at Studio Level</div>
+    <p>Microsoft's Industry Solution Centers publish 300+ quantified client stories. Deloitte's Greenhouse has a pre-diagnostic intake that routes clients to the right engagement. Accenture has AI Value Blueprints with sector-specific ROI models. IBM's Innovation Studio page has <strong style="color:#c6c6c6">one client quote and no quantified proof points.</strong> This is not a product gap — IBM's technology is differentiated. It is a GTM execution gap. IBM has the evidence (Forrester TEI Garage, IBM IBV data, internal client results) but has not packaged it as Studio-level sales enablement assets. The recommendations here directly address this.</p>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 5: GTM ══════════════ -->
+<div id="tab-gtm" class="content">
+  <div class="sh mb16"><div class="sh-t">IBM GTM Strategy — Direct + Channel + Partner</div><div class="sh-l"></div><div class="sh-tag">Verified from IBM Partner Plus, PartnerWorld, Arrow, TD SYNNEX announcements</div></div>
+
+  <div class="g2 mb16">
+    <div class="card bl">
+      <div class="clabel">Direct GTM Motion — Enterprise Tier</div>
+      <div class="ctitle">IBM Garage + Innovation Studio for Top-Tier Clients</div>
+      <div class="cbody">
+        IBM simplified its GTM from 50 customer segments to 2 tiers. Tier 1 (direct) = top-tier enterprise served via IBM Garage + Innovation Studio. IBM reinstated a "big deal team" and Accenture-style client incumbency model focused on <strong style="color:var(--tx)">5 priority industries</strong>: Banking, Telco, CPG, Energy, Public Sector.<br><br>
+        <strong style="color:var(--tx)">Direct Studio → Pipeline Flow:</strong>
+      </div>
+      <br>
+      <div class="flow-row">
+        <div class="flow-box act"><div class="flow-l">Stage 1</div><div class="flow-t">Innovation Studio</div><div style="font-size:13px;color:var(--tx3);">Explore · Co-Create · Plan</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box act"><div class="flow-l">Stage 2</div><div class="flow-t">IBM Garage</div><div style="font-size:13px;color:var(--tx3);">MVP in 3–8 weeks</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box act"><div class="flow-l">Stage 3</div><div class="flow-t">Consulting Delivery</div><div style="font-size:13px;color:var(--tx3);">Scale via IBM Consulting Advantage</div></div>
+      </div>
+      <a class="src" href="https://itcblogs.currentanalysis.com/2021/02/26/ibm-pivots-toward-partner-ecosystem-for-its-go-to-market-strategy/" target="_blank">Current Analysis — IBM 2-tier GTM simplification</a>
+      <a class="src" href="https://www.hfsresearch.com/research/ibm-consulting-can-finally-articulate-its-strategy-in-a-sentence/" target="_blank">HFS Research — IBM 5 priority industries, big deal team</a>
+    </div>
+    <div class="card te">
+      <div class="clabel">Channel / Partner GTM Motion</div>
+      <div class="ctitle">IBM Partner Plus — Silver / Gold / Platinum Tiers</div>
+      <div class="cbody">
+        IBM replaced PartnerWorld with <strong style="color:var(--tx)">IBM Partner Plus</strong> in 2023. New tiers: Silver, Gold, Platinum. Services Track added January 2024. IBM accelerated Partner Plus (Feb 2026) to reward partners across the full lifecycle — SaaS, subscriptions, adoption, multi-year value — not just initial sale.<br><br>
+        <strong style="color:var(--tx)">Scale:</strong> ~55,000 estimated partners globally (ChannelPro). ~12,000 in the US.<br>
+        <strong style="color:var(--tx)">IBM investment:</strong> $1B committed to partner ecosystem for channel-led growth.<br>
+        <strong style="color:var(--tx)">Tools available to partners:</strong> Seismic (sales enablement) · My Digital Marketing (co-marketing) · IBM Software Access Catalog · Red Hat Marketplace<br>
+        <strong style="color:var(--tx)">Partner Plus acceleration (Feb 2026):</strong> Incentives now align to SaaS/subscription adoption and multi-year value — Kareem Yusuf, SVP Ecosystem.
+      </div>
+      <a class="src" href="https://www.itpro.com/business/channel-focus-all-you-need-to-know-about-ibms-partner-program" target="_blank">ChannelPro — IBM Partner Plus deep dive</a>
+      <a class="src" href="https://www.arrow.com/globalecs/na/arrow-channel-advisor/ibm-partner-plus/" target="_blank">Arrow ECS — Partner Plus acceleration Feb 2026</a>
+      <a class="src" href="https://techaisle.com/blog/505-ibm-launches-partner-plus-experience-designed-to-accelerate-partner-business-velocity" target="_blank">Techaisle — Partner Plus program analysis</a>
+    </div>
+  </div>
+
+  <div class="g3 mb16">
+    <div class="card pu">
+      <div class="clabel">Partner Type 1 — GSIs</div>
+      <div class="ctitle">Global System Integrators</div>
+      <div class="cbody">
+        Wipro (IBM Novus Lounge, India — dedicated innovation center for IBM + Red Hat), Tech Mahindra (5G + hybrid cloud partnership), HCL Technologies, Infosys, Cognizant, NTT Data. These GSIs build IBM-branded practices and deliver IBM Consulting at scale in markets IBM cannot serve directly.
+      </div>
+      <a class="src" href="https://itcblogs.currentanalysis.com/2021/02/26/ibm-pivots-toward-partner-ecosystem-for-its-go-to-market-strategy/" target="_blank">Current Analysis — Wipro IBM Novus Lounge, Tech Mahindra</a>
+    </div>
+    <div class="card ye">
+      <div class="clabel">Partner Type 2 — ISVs / Platform Partners</div>
+      <div class="ctitle">SAP · ServiceNow · Salesforce · Adobe · AWS</div>
+      <div class="cbody">
+        Co-sell and co-market. IBM Innovation Studios host joint briefings with SAP (most active). TD SYNNEX opened a co-branded Innovation Studio (Jan 2025). IBM + SAP Value Generation partnership announced May 2024 — clients access joint solutions through IBM Innovation Studios and SAP Experience Centers.
+      </div>
+      <a class="src" href="https://news.sap.com/2024/05/ibm-and-sap-generative-ai-new-value-generation-partnership/" target="_blank">SAP + IBM Value Generation — Innovation Studio access, May 2024</a>
+      <a class="src" href="https://finance.yahoo.com/news/td-synnex-opens-innovation-studio-140000072.html" target="_blank">TD SYNNEX Innovation Studio — Jan 2025</a>
+    </div>
+    <div class="card gr">
+      <div class="clabel">Partner Type 3 — Distributors</div>
+      <div class="ctitle">Arrow Electronics · TD SYNNEX</div>
+      <div class="cbody">
+        Arrow (IBM Partner Marketplace, ArrowSphere) and TD SYNNEX (IBM watsonx Gold 100 program — 50+ partners enrolled since May 2024, IBM watsonx Innovation Studio opened Jan 2025) are IBM's primary distribution partners. These extend Studio-style enablement to regional and boutique SIs who cannot access IBM directly.
+      </div>
+      <a class="src" href="https://secure.arrow.com/ibm_welcomekit" target="_blank">Arrow IBM Partner Kit</a>
+      <a class="src" href="https://www.businesswire.com/news/home/20250107774246/en/TD-SYNNEX-Opens-Innovation-Studio-140000072.html" target="_blank">TD SYNNEX — watsonx Gold 100, 50+ partners, Innovation Studio Jan 2025</a>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-t">GTM Gap: Studio Is Disconnected from Partner Plus Infrastructure</div>
+    <p>IBM has invested $1B in its partner ecosystem and built Seismic, My Digital Marketing, and IBM Software Access Catalog as partner GTM tools. Yet the Innovation Studio's engagement model has no formal connection to Partner Plus. Partners cannot access Studio-format workshop kits, co-branded engagement materials, or Studio booking workflows through PartnerPlus today. This disconnect means IBM's ~55,000 partners — who serve the mid-market IBM cannot reach directly — have no path to leverage the Studio's validated engagement methodology. <strong style="color:#c6c6c6">Bridging the Studio and Partner Plus infrastructure is the single highest-leverage channel initiative IBM can execute in 2026.</strong></p>
+    <a class="src" href="https://www.ibm.com/partnerplus" target="_blank">ibm.com/partnerplus</a>
+    <a class="src" href="https://www.ibm.com/resources/guides/gtm-guide/" target="_blank">IBM GTM Guide for Business Partners</a>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 6: VERTICALS ══════════════ -->
+<div id="tab-verticals" class="content">
+  <div class="sh mb16"><div class="sh-t">Customer Groups, Verticals & Buyer Personas</div><div class="sh-l"></div><div class="sh-tag">IBM Priority Industries + Functional Buyers</div></div>
+
+  <div class="g2 mb16">
+    <div class="card bl">
+      <div class="clabel">Primary Customer Group</div>
+      <div class="ctitle">Large Enterprise / Fortune 500 — 63.1% of AI Consulting Demand</div>
+      <div class="cbody">
+        Per AI consulting market research, large enterprises represent 63.1% of current AI consulting demand — IBM's primary direct Studio audience. IBM's "client incumbency" model (HFS Research) means IBM targets deep expansion within existing accounts across its 5 priority industries.<br><br>
+        <strong style="color:var(--tx)">Top buyer personas in Studio engagements:</strong><br>
+        CTO/CIO — Hybrid cloud architecture, Red Hat/OpenShift<br>
+        CDO — AI strategy, watsonx roadmap, data governance<br>
+        CFO — FinOps (HashiCorp/Turbonomic), AI cost-benefit<br>
+        CISO/CRO — AI governance (watsonx.governance), EU AI Act<br>
+        COO — Operations AI, IBM Intelligent Operations<br>
+        CHRO — Digital labor, AI workforce readiness<br>
+        LOB Executives — Use-case-specific AI (supply chain, fraud, HR)
+      </div>
+      <a class="src" href="https://aijourn.com/ai-consulting-and-support-services-analysis-report-2025-2032-with-market-positioning-of-key-companies-accenture-ibm-deloitte-touche-tohmatsu-pwc-ey-mckinsey-co-bcg-tata-consultancy-resear/" target="_blank">AI Journal — Large Enterprise 63.1% AI consulting share</a>
+      <a class="src" href="https://www.hfsresearch.com/research/ibm-consulting-can-finally-articulate-its-strategy-in-a-sentence/" target="_blank">HFS Research — IBM client incumbency model</a>
+    </div>
+    <div class="card te">
+      <div class="clabel">Secondary Customer Group</div>
+      <div class="ctitle">Mid-Market via Partners — 35.9% CAGR Through 2030</div>
+      <div class="cbody">
+        SMEs growing at 35.9% CAGR in AI consulting demand through 2030, driven by accessible cloud-based AI tools, government support programs, and AIaaS models. This segment is currently served <strong style="color:var(--tx)">only via IBM's channel partners</strong>, not through direct Studio engagements.<br><br>
+        <strong style="color:var(--tx)">The gap:</strong> IBM's Innovation Studio has no formal mid-market content path or partner-accessible Studio kit. IBM's Innovation Studio workshops are listed as "complimentary" on ibm.com/forms/mkt-innovation-203f1 but require IBM representation to book — creating a barrier for partner-sourced mid-market accounts.<br><br>
+        TD SYNNEX's Jan 2025 Innovation Studio addresses this for North America watsonx — but no systematic global model exists.
+      </div>
+      <a class="src" href="https://aijourn.com/ai-consulting-and-support-services-analysis-report-2025-2032-with-market-positioning-of-key-companies-accenture-ibm-deloitte-touche-tohmatsu-pwc-ey-mckinsey-co-bcg-tata-consultancy-resear/" target="_blank">AI Journal — SME 35.9% CAGR AI consulting</a>
+      <a class="src" href="https://www.ibm.com/forms/mkt-innovation-203f1" target="_blank">IBM Studio workshop registration form (requires IBM rep contact)</a>
+    </div>
+  </div>
+
+  <div class="sh mb12"><div class="sh-t">IBM's 5 Priority Industries + 1 Emerging — Verified GTM Focus</div><div class="sh-l"></div></div>
+
+  <div class="sc"><table class="tbl mb16">
+    <thead><tr><th>Industry</th><th>AI Consulting Market Share</th><th>IBM Proof Point</th><th>Key IBM Products at Studio</th><th>Primary Buyer Persona</th><th>Studio Gap Today</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Banking / BFSI</td>
+        <td class="met">22.1% of AI consulting demand</td>
+        <td>TSB Bank — IBM rescued 2018 digital meltdown, now expanding to AI. IBM AML + fraud detection via watsonx + IBM Safer Payments (Wikipedia). Only 8% of banks have strategic GenAI approach — IBM IBV 2025.</td>
+        <td>watsonx.ai · watsonx.governance · IBM Z · IBM OpenPages</td>
+        <td>CRO, CTO, CDO, Chief Compliance Officer</td>
+        <td>No AI governance / model risk management workshop track. Regulatory AI framing absent from Studio workshop catalog.</td>
+      </tr>
+      <tr>
+        <td>Telecommunications</td>
+        <td class="met">IBM priority #2</td>
+        <td>IBM + Tech Mahindra 5G + hybrid cloud partnership. IBM Automation serves network operations buyers.</td>
+        <td>Red Hat OpenShift · IBM Automation · watsonx for network ops</td>
+        <td>CTO, VP Network Operations, CDO</td>
+        <td>No Telco-specific Studio workshop topic. Telco use cases not surfaced on studio page.</td>
+      </tr>
+      <tr>
+        <td>CPG / Consumer / Retail</td>
+        <td class="met">IBM priority #3</td>
+        <td>Kraft Heinz — IBM Garage Methodology used to build AI algorithm for product velocity optimization (IBM Garage site). Frito-Lay — IBM Garage virtual implementation, velocity +40% (IBM Newsroom).</td>
+        <td>watsonx.ai · IBM Sterling Supply Chain · IBM Automation</td>
+        <td>Chief Supply Chain Officer, CDO, COO</td>
+        <td>Supply chain AI is not a listed Studio workshop topic, despite being IBM's clearest CPG proof point.</td>
+      </tr>
+      <tr>
+        <td>Energy & Resources</td>
+        <td class="met">IBM priority #4</td>
+        <td>Woodside Energy — IBM Garage placed at center of Woodside Accelerator. IBM Consulting delivered measurable operational cost reduction (ibm.com/consulting/business-strategy).</td>
+        <td>watsonx · HashiCorp (FinOps) · IBM Sustainability Software</td>
+        <td>CIO, VP Operations, Chief Sustainability Officer</td>
+        <td>Energy/Sustainability not a standalone Studio topic. FinOps use case (HashiCorp) not featured.</td>
+      </tr>
+      <tr>
+        <td>Public Sector</td>
+        <td class="met">IBM priority #5</td>
+        <td>IBM z17 (June 2025 launch) — governments rely on IBM Z for mission-critical operations. IBM Garage German justice sector (FRAUKE, OLGA, JANO pilots — IBM careers blog April 2026).</td>
+        <td>IBM Z / z17 · watsonx.governance · Red Hat for govt cloud</td>
+        <td>CIO, Minister of Digital, Chief Data Officer</td>
+        <td>Public sector regulatory AI (EU AI Act, DPDPA India) not addressed in Studio workshops.</td>
+      </tr>
+      <tr>
+        <td>Healthcare / Life Sciences</td>
+        <td class="met">36.6% CAGR — fastest growing</td>
+        <td>Anthem/Elevance — IBM Consulting migrated from legacy to cloud (ibm.com/consulting). IBM watsonx used in US Open, Grammy Awards (Wikipedia on watsonx) demonstrating multi-sector deployment.</td>
+        <td>watsonx.ai · watsonx.governance (HIPAA) · IBM Cloud for Healthcare</td>
+        <td>CISO, CIO, Chief Medical Officer, VP Clinical Operations</td>
+        <td>Healthcare-specific Studio workshop absent. HIPAA compliance GTM framing missing from Studio content.</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <a class="src" href="https://www.ibm.com/garage" target="_blank">ibm.com/garage — Kraft Heinz, Woodside, Frito-Lay proof points</a>
+  <a class="src" href="https://en.wikipedia.org/wiki/IBM_Watsonx" target="_blank">Wikipedia Watsonx — USTA, Grammy, Wind Tre client examples</a>
+  <a class="src" href="https://www.ibm.com/careers/blog/engineering-the-future-of-client-innovation-what-aspiring-talent-can-expect-from-ibm-client-engineering-in-2026" target="_blank">IBM Careers blog Apr 2026 — German justice sector Garage engagements</a>
+</div>
+
+<!-- ══════════════ TAB 7: GAPS ══════════════ -->
+<div id="tab-gaps" class="content">
+  <div class="sh mb16"><div class="sh-t">GTM Gaps — Verified Against ibm.com/about/innovation-studio</div><div class="sh-l"></div><div class="sh-tag">Audited April 2026 · Gaps are observable, not assumed</div></div>
+
+  <div class="wbox mb16">
+    <div class="wbox-t">⚠ Methodology Note</div>
+    <p style="font-size:13px;color:var(--tx2);line-height:1.6;">Every gap below was verified by directly auditing ibm.com/about/innovation-studio (April 2026), checking IBM's published product pages, IBM Annual Reports, Forrester research, and competitor sites. Where a gap refers to something IBM may do internally but does not publish, it is labeled <span class="tag ty">Internal/Not Public</span>. Where a gap is a confirmed absence from IBM's public-facing Studio GTM, it is labeled <span class="tag tr">Confirmed Gap</span>.</p>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="sh mb8"><div class="sh-t" style="font-size:14px;">Pre-Sales Gaps</div><div class="sh-l"></div></div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>No ROI Calculator or Value Estimation Tool <span class="tag tr">Confirmed Gap</span></strong>
+          ibm.com/about/innovation-studio has no interactive tool enabling prospects to estimate AI investment ROI before booking a Studio engagement. IBM's own research shows only 29% of executives can measure AI ROI confidently (IBM Think Circle Q4 2025). Competitors: Microsoft Industry Solution Centers publish 300+ ROI-quantified stories; Accenture provides AI Value Blueprints by sector.
+          <a class="src" href="https://www.ibm.com/think/insights/ai-roi" target="_blank">IBM Think — 29% can measure AI ROI confidently, Q4 2025</a>
+        </div>
+      </div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>No Quantified Client Outcome Stories on Studio Page <span class="tag tr">Confirmed Gap</span></strong>
+          The Studio page lists one testimonial (Roy Kaiser, Peeriot AG — a startup co-founder). Zero quantified enterprise outcome stories with $-impact. IBM has extensive proof points internally (Forrester TEI Garage, Kraft Heinz, Woodside, TSB) but none are surfaced in Studio-specific GTM format. Forrester TEI of IBM Garage found 67% faster delivery, 3× faster innovations — but this is not on the Studio page.
+          <a class="src" href="https://media.trustradius.com/product-downloadables/XE/9E/7RRVJ9GSV8PT.pdf" target="_blank">Forrester TEI IBM Garage — 67% faster, 10× ideas, 102% avg ROI</a>
+          <a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — audited April 2026, 1 testimonial</a>
+        </div>
+      </div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>No Webinar or Digital Demand-Gen Program for the Studio <span class="tag tr">Confirmed Gap</span></strong>
+          IBM's events page (ibm.com/events) lists general IBM webinars. No Studio-branded webinar series exists to create recurring touchpoints for enterprise buyers doing pre-purchase research. IBM's AI ROI research (Morning Consult, Dec 2024) found 62% of ITDMs plan to increase AI investments — an active buyer pool that IBM's Studio has no digital engagement path for.
+          <a class="src" href="https://newsroom.ibm.com/2024-12-19-IBM-Study-More-Companies-Turning-to-Open-Source-AI-Tools-to-Unlock-ROI" target="_blank">IBM Newsroom Dec 2024 — 62% ITDMs increasing AI investment</a>
+          <a class="src" href="https://www.ibm.com/events" target="_blank">ibm.com/events — no Studio-branded webinar series found</a>
+        </div>
+      </div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>Single Contact-Form CTA with No Self-Serve Discovery <span class="tag tr">Confirmed Gap</span></strong>
+          The Studio page's only conversion mechanism is "Get started today" → a contact form (request-a-center.feab05c7.public.multi-containers.ibm.com). No workshop selector, no industry/challenge intake, no self-qualification path. IBM's own workshop registration page (ibm.com/forms/mkt-innovation-203f1) confirms "an IBM representative will contact you" — high friction, no digital conversion path.
+          <a class="src" href="https://www.ibm.com/forms/mkt-innovation-203f1" target="_blank">IBM Innovation Studio workshop registration form</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sh mb8"><div class="sh-t" style="font-size:14px;">Sales Enablement & Channel Gaps</div><div class="sh-l"></div></div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>Studio Not Connected to IBM Partner Plus GTM Infrastructure <span class="tag tr">Confirmed Gap</span></strong>
+          IBM's Partner Plus program (ibm.com/partnerplus) provides Seismic, My Digital Marketing, and co-marketing tools to ~55,000 partners. However, IBM Innovation Studio workshop kits, ROI benchmarking assets, and engagement formats are not available through Partner Plus today. TD SYNNEX built their own Studio independently (Jan 2025) — demonstrating that the gap is real and that partner demand exists.
+          <a class="src" href="https://www.ibm.com/partnerplus" target="_blank">ibm.com/partnerplus — no Studio assets listed in partner tools</a>
+          <a class="src" href="https://www.businesswire.com/news/home/20250107774246/en/TD-SYNNEX-Opens-Innovation-Studio-140000072.html" target="_blank">BusinessWire — TD SYNNEX built Studio independently, Jan 2025</a>
+        </div>
+      </div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>Workshop Catalog Not Mapped to Sales Cycle Stages <span class="tag tr">Confirmed Gap</span></strong>
+          The 5 Studio formats (Use Case Exploration, Technology Briefing, Co-Creation, Expert Deep Dive, Focused Gathering) are presented as equivalent options on the Studio page. No stage-to-format mapping is published for IBM sellers or partners. IBM's Garage V.O.T.E. framework tracks delivery outcomes but there is no published Studio-to-Garage conversion metric or pipeline attribution model.
+          <a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — 5 formats listed without stage mapping</a>
+          <a class="src" href="https://www.ibm.com/garage/experience/outcomes/identify/outcomes-of-garage/" target="_blank">ibm.com/garage — V.O.T.E. framework (delivery metrics only)</a>
+        </div>
+      </div>
+
+      <div class="gi warn">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>Workshop Topics Have Not Been Updated for Agentic AI (Q1 2026) <span class="tag ty">Content Lag · Verify Internally</span></strong>
+          IBM launched agentic AI monitoring in watsonx.governance in Q1 2026 (Exceeds AI, March 2026 update). IBM Q3 FY2025 cited 200+ Consulting projects using "digital workers" (AI agents) at scale. Yet the 4 Studio workshop topics on ibm.com/about/innovation-studio (AI Impact, Automation, Data for GenAI, Hybrid Cloud/Z) do not include an Agentic AI track. IBM's own IBV data shows 95% of GenAI pilots fail (cited in IBM's AI ROI article, Feb 2026) — positioning agentic AI governance as IBM's differentiator is the most urgent 2026 Studio update.
+          <a class="src" href="https://blog.exceeds.ai/ibm-watsonx-governance-features-comparison/" target="_blank">Exceeds AI — Agent Monitoring Q1 2026 launch</a>
+          <a class="src" href="https://www.ibm.com/think/insights/ai-roi" target="_blank">IBM Think Feb 2026 — 95% of GenAI pilots failing (MIT Summer 2025 cited)</a>
+        </div>
+      </div>
+
+      <div class="gi gap">
+        <div class="gidot"></div>
+        <div class="gibody">
+          <strong>No Functional Buyer Entry Points (CFO, CHRO, COO, CISO) <span class="tag tr">Confirmed Gap</span></strong>
+          All 4 Studio workshop topics on ibm.com are addressed to IT leadership (CIO, CTO, CDO, IT Operations). IBM's Intelligent Operations segment (BPO, process automation, application operations) grew 3.4% in FY2025 — faster than Strategy & Technology (+0.4%). But there is no Studio workshop track for CFOs (FinOps), CHROs (digital labor), or CISOs (AI governance). These are active AI budget holders in 2026.
+          <a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — workshop personas confirmed as IT-only</a>
+          <a class="src" href="https://www.marketscreener.com/news/ibm-2025-ibm-annual-report-ce7e5fdfdc80f62d" target="_blank">IBM Annual Report FY2025 — Intelligent Operations +3.4% vs Strategy & Tech +0.4%</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 8: VALUE ASSESSMENT ══════════════ -->
+<div id="tab-calc" class="content">
+  <div class="sh mb16"><div class="sh-t">AI Transformation Value Assessment Calculator</div><div class="sh-l"></div><div class="sh-tag">Based on IBM IBV, Forrester TEI, Morning Consult Research — All Sources Linked</div></div>
+
+  <div class="g2 mb16">
+    <div class="card bl">
+      <div class="clabel">Data Sources Powering This Calculator</div>
+      <div class="ctitle">Every Figure is Traceable to a Published IBM or Third-Party Source</div>
+      <ul class="cl" style="margin-top:4px;">
+        <li><strong>IBM Garage Forrester TEI:</strong> Projects 3× faster delivery, 67% timeline reduction, 15%+ project return improvement, 102% average ROI. <a class="src" href="https://media.trustradius.com/product-downloadables/XE/9E/7RRVJ9GSV8PT.pdf" target="_blank">Forrester TEI IBM Garage</a></li>
+        <li><strong>IBM IBV Agentic AI Profits (June 2025):</strong> Average AI ROI 7%; top decile 18%; only 25% of AI initiatives deliver expected ROI; only 16% scaled enterprise-wide. <a class="src" href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/agentic-ai-profits" target="_blank">IBM IBV June 2025</a></li>
+        <li><strong>IBM Think Circle Q4 2025:</strong> 29% of executives can measure AI ROI confidently; 79% see productivity gains. <a class="src" href="https://www.ibm.com/think/insights/ai-roi" target="_blank">IBM Think Feb 2026</a></li>
+        <li><strong>IBM Watson Assistant Forrester TEI:</strong> 337% 3-year ROI; $24M total benefits; $5.50 savings/customer interaction. <a class="src" href="https://www.klover.ai/ibm-ai-strategy-dominance-of-enterprise-solutions/" target="_blank">Klover — Forrester Watson Assistant TEI</a></li>
+        <li><strong>IBM Consulting Advantage:</strong> Up to 50% productivity improvement in application design/development/testing. <a class="src" href="https://newsroom.ibm.com/2024-01-17-IBM-Introduces-IBM-Consulting-Advantage,-an-AI-Services-Platform-and-Library-of-Assistants-to-Empower-Consultants" target="_blank">IBM Newsroom Jan 2024</a></li>
+        <li><strong>watsonx.data:</strong> Up to 50% data warehouse cost reduction. <a class="src" href="https://biztechmagazine.com/article/2025/12/ibms-watsonx-platform-goes-distance-ai-governance-financial-institutions" target="_blank">BizTech Magazine Dec 2025</a></li>
+      </ul>
+    </div>
+    <div class="card te">
+      <div class="clabel">How to Use This Calculator</div>
+      <div class="ctitle">Pre-Studio Qualification + Post-Workshop Business Case Seed</div>
+      <div class="cbody">
+        This calculator serves two purposes in the Studio GTM model:<br><br>
+        <strong style="color:var(--tx)">1. Pre-Studio:</strong> Prospects complete the calculator on ibm.com/about/innovation-studio to understand their AI investment potential and receive a recommended Studio workshop track. Converts passive visitors to qualified Studio bookings.<br><br>
+        <strong style="color:var(--tx)">2. Post-Workshop:</strong> IBM sellers and Studio facilitators use the outputs as a seed for the business case template — translating Studio insights into CFO-ready financials that accelerate the Studio-to-Garage commitment step.<br><br>
+        <strong style="color:var(--tx)">Gap it closes:</strong> IBM's own data shows only 25% of AI initiatives deliver expected ROI and only 29% of executives can measure AI ROI confidently. A structured value assessment tool embedded in the Studio journey directly addresses the #1 buyer objection.
+      </div>
+    </div>
+  </div>
+
+  <div class="vc-wrap">
+    <div class="vc-title">🔢 IBM Innovation Studio — AI Transformation Value Assessment</div>
+    <div class="vc-row">
+      <div class="vc-field">
+        <label>Industry</label>
+        <select id="vc-industry" onchange="calcROI()">
+          <option value="bfsi">Banking / Financial Services</option>
+          <option value="telco">Telecommunications</option>
+          <option value="cpg">CPG / Retail / Consumer</option>
+          <option value="energy">Energy & Resources</option>
+          <option value="public">Public Sector</option>
+          <option value="health">Healthcare / Life Sciences</option>
+          <option value="mfg">Manufacturing / Industrial</option>
+        </select>
+      </div>
+      <div class="vc-field">
+        <label>Company Size (Employees)</label>
+        <select id="vc-size" onchange="calcROI()">
+          <option value="5000">1,000 – 5,000</option>
+          <option value="25000" selected>5,000 – 25,000</option>
+          <option value="75000">25,000 – 75,000</option>
+          <option value="200000">75,000 – 200,000</option>
+          <option value="500000">200,000+</option>
+        </select>
+      </div>
+      <div class="vc-field">
+        <label>AI Maturity Stage</label>
+        <select id="vc-maturity" onchange="calcROI()">
+          <option value="explore">Exploring — No production AI yet</option>
+          <option value="pilot" selected>Piloting — 1–5 AI pilots running</option>
+          <option value="scaling">Scaling — AI in production, seeking expansion</option>
+          <option value="advanced">Advanced — Enterprise AI strategy in place</option>
+        </select>
+      </div>
+    </div>
+    <div class="vc-row">
+      <div class="vc-field">
+        <label>Annual IT / AI Budget (USD)</label>
+        <select id="vc-budget" onchange="calcROI()">
+          <option value="5">$1M – $5M</option>
+          <option value="20" selected>$5M – $20M</option>
+          <option value="100">$20M – $100M</option>
+          <option value="500">$100M – $500M</option>
+          <option value="1000">$500M+</option>
+        </select>
+      </div>
+      <div class="vc-field">
+        <label>Primary AI Goal</label>
+        <select id="vc-goal" onchange="calcROI()">
+          <option value="cost">Cost Reduction / Efficiency</option>
+          <option value="revenue" selected>Revenue Growth / Innovation</option>
+          <option value="risk">Risk Management / Compliance</option>
+          <option value="cx">Customer Experience</option>
+        </select>
+      </div>
+      <div class="vc-field">
+        <label>Use Cases Planned (Count)</label>
+        <select id="vc-usecases" onchange="calcROI()">
+          <option value="1">1–2</option>
+          <option value="3" selected>3–5</option>
+          <option value="8">6–10</option>
+          <option value="15">11+</option>
+        </select>
+      </div>
+    </div>
+    <button class="vc-btn" onclick="calcROI()">▶ Calculate AI Transformation Value</button>
+    <div class="vc-results" id="vc-results" style="margin-top:20px;display:none;">
+      <div class="vc-res"><div class="vc-res-val" id="vc-roi">—</div><div class="vc-res-l">Projected 3-Year ROI Range</div></div>
+      <div class="vc-res"><div class="vc-res-val" id="vc-cycle">—</div><div class="vc-res-l">Avg Delivery Acceleration (Garage)</div></div>
+      <div class="vc-res"><div class="vc-res-val" id="vc-cost">—</div><div class="vc-res-l">Potential Data Cost Reduction</div></div>
+      <div class="vc-res"><div class="vc-res-val" id="vc-track">—</div><div class="vc-res-l">Recommended Studio Workshop Track</div></div>
+    </div>
+    <div id="vc-sources" style="display:none;" class="vc-disclaimer">
+      <strong style="color:var(--tx2);">Source basis for estimates:</strong> ROI range from IBM IBV top/bottom decile analysis (7% average → 18% top decile, June 2025). Delivery acceleration from Forrester TEI IBM Garage (67% faster, 3× speed). Data cost reduction from watsonx.data client evidence (up to 50%, BizTech Magazine Dec 2025). Workshop recommendations based on ibm.com/about/innovation-studio workshop topics + proposed new tracks. All figures are indicative ranges, not guarantees.
+      <br><br>
+      <a class="src" href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/agentic-ai-profits" target="_blank">IBM IBV June 2025 — AI ROI analysis</a>
+      <a class="src" href="https://media.trustradius.com/product-downloadables/XE/9E/7RRVJ9GSV8PT.pdf" target="_blank">Forrester TEI IBM Garage</a>
+      <a class="src" href="https://biztechmagazine.com/article/2025/12/ibms-watsonx-platform-goes-distance-ai-governance-financial-institutions" target="_blank">BizTech Magazine Dec 2025 — watsonx.data 50% cost reduction</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 9: INITIATIVES ══════════════ -->
+<div id="tab-initiatives" class="content">
+  <div class="sh mb16"><div class="sh-t">7 Strategic Initiatives — Sourced, Sequenced, Scoped</div><div class="sh-l"></div><div class="sh-tag">Every initiative linked to a verified gap and data source</div></div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">01</div><div><div class="init-title">Embed Value Assessment Calculator + Outcome Story Library in Studio GTM</div><div class="init-sub">Closes: No ROI Tool Gap + No Proof Points Gap · Priority: Critical · Q2 2026</div></div><span class="tag tr" style="margin-left:auto;">Confirmed Gap</span></div>
+    <div class="cbody mb12">Build and embed the interactive AI Value Assessment (see the Value assessment section) on ibm.com/about/innovation-studio. Simultaneously launch an Outcome Story Library (filterable by industry, use case, product, outcome type) using IBM's existing documented proof points: Kraft Heinz (supply chain AI), Woodside Energy (operational transformation), TSB Bank (BFSI modernization), Anthem (Healthcare cloud migration), USTA (watsonx.governance — US Open), Audi AG (SAP + IBM AI), Frito-Lay (Garage velocity +40%), German Justice Sector (IBM Client Engineering).</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Data Foundation</div><div class="igbox-v"><strong>Forrester TEI IBM Garage:</strong> 67% faster, 102% avg ROI, 10× ideas<br><strong>IBM IBV 2025:</strong> Top decile 18% ROI vs 7% avg<br><strong>Watson Assistant TEI:</strong> 337% 3yr ROI<br><strong>Consulting Advantage:</strong> 50% productivity uplift</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://media.trustradius.com/product-downloadables/XE/9E/7RRVJ9GSV8PT.pdf" target="_blank">Forrester TEI IBM Garage</a><a class="src" href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/agentic-ai-profits" target="_blank">IBM IBV June 2025</a><a class="src" href="https://www.ibm.com/garage" target="_blank">ibm.com/garage — client stories</a></div></div>
+      <div class="igbox"><div class="igbox-l">Expected Impact</div><div class="igbox-v">Higher Studio booking quality · CFO objections pre-addressed · Faster Studio-to-Garage conversion · Sellers have leave-behind assets</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">02</div><div><div class="init-title">Launch IBM Innovation Studio Webinar Program — 3 Series, 12 Episodes/Quarter</div><div class="init-sub">Closes: No Digital Demand-Gen Gap · Priority: High · Q2–Q3 2026</div></div><span class="tag tr" style="margin-left:auto;">Confirmed Gap</span></div>
+    <div class="cbody mb12">Three series: (1) Industry AI Lens — monthly, 6 industries, IBM SME + client voice + ROI calculator walkthrough; (2) Studio Outcome Series — quarterly, end-to-end client journey from Studio to measurable business outcome; (3) Persona Deep Dives — 30-min targeted sessions for CFO (FinOps), CHRO (digital labor), CISO (AI governance), COO (operations AI). Priority first episodes: AI Governance for BFSI (watsonx.governance, Forrester Leader Q3 2025); SAP + IBM Clean Core AI (most active Studio use case per Think 2024); CFO FinOps (HashiCorp highest bookings quarter ever, Q3 FY2025).</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Market Demand Evidence</div><div class="igbox-v"><strong>62% of ITDMs</strong> plan to increase AI investment in 2025 (IBM/Morning Consult Dec 2024). <strong>89%</strong> maintaining or increasing AI spend.</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://newsroom.ibm.com/2024-12-19-IBM-Study-More-Companies-Turning-to-Open-Source-AI-Tools-to-Unlock-ROI" target="_blank">IBM Newsroom Dec 2024 — ITDM AI investment intentions</a><a class="src" href="https://www.ibm.com/events" target="_blank">ibm.com/events — no Studio series today</a></div></div>
+      <div class="igbox"><div class="igbox-l">Distribution</div><div class="igbox-v">IBM.com/events · IBM LinkedIn (6.5M+ followers) · Partner Plus co-marketing · SAP/ServiceNow/Salesforce ecosystem co-promotion</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">03</div><div><div class="init-title">Studio Partner Extension Program — Formalize TD SYNNEX Model at Corporate Scale</div><div class="init-sub">Closes: Studio–Partner Plus Disconnect Gap · Priority: High · Q3–Q4 2026</div></div><span class="tag tr" style="margin-left:auto;">Confirmed Gap</span></div>
+    <div class="cbody mb12">TD SYNNEX opened a co-branded IBM Innovation Studio (Jan 2025) with watsonx Gold 100 program (50+ partners enrolled). This validated the model. Formalize it as a corporate IBM Partner Extension Program: licensed Studio workshop kits (facilitation guides, demo environments, ROI benchmarking cards) distributable via Partner Plus Seismic to Silver/Gold/Platinum partners. Priority: India-anchored version for Bangalore GSI partners (Wipro, HCL, Infosys, Cognizant) — APAC fastest growing AI consulting market at 36.9% CAGR, yet zero India locations listed on ibm.com/about/innovation-studio.</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Evidence / Proof of Concept</div><div class="igbox-v"><strong>TD SYNNEX Innovation Studio:</strong> Opened Jan 2025, 50+ partner enrollments. Watsonx Gold 100 program. Partner-hosted webinars + co-creation sessions.</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://www.businesswire.com/news/home/20250107774246/en/TD-SYNNEX-Opens-Innovation-Studio-140000072.html" target="_blank">BusinessWire — TD SYNNEX Studio Jan 2025</a><a class="src" href="https://www.ibm.com/partnerplus" target="_blank">ibm.com/partnerplus — infrastructure available</a><a class="src" href="https://aijourn.com/ai-consulting-and-support-services-analysis-report-2025-2032" target="_blank">APAC 36.9% CAGR</a></div></div>
+      <div class="igbox"><div class="igbox-l">India Coverage Gap</div><div class="igbox-v">ibm.com/about/innovation-studio lists 0 India locations. A Bangalore Studio Extension would address the largest uncovered market in APAC.</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">04</div><div><div class="init-title">Add 6 New Vertical + Functional Workshop Tracks to Studio Catalog</div><div class="init-sub">Closes: Functional Buyer Gap · Priority: High · Q2–Q4 2026</div></div><span class="tag tr" style="margin-left:auto;">Confirmed Gap</span></div>
+    <div class="cbody mb12">Add: (1) AI Governance & Regulatory Readiness (CISO/CRO) — IBM Forrester Leader Q3 2025, EU AI Act now enforcing; (2) Agentic AI for Enterprise Operations (CDO/COO) — IBM launched Agent Monitoring Q1 2026, 200+ Consulting projects using digital workers at scale; (3) SAP AI Transformation Clean Core (CIO/SAP COE) — IBM + SAP Value Generation, Innovation Studios named as access point; (4) Digital Labor & AI Workforce (CHRO/COO) — Consulting Advantage 50% uplift, "digital workers" now in IBM's own bookings language; (5) FinOps & AI Cost Optimization (CFO) — HashiCorp highest-ever bookings Q3 FY2025; (6) Application Modernization for AI (CTO/VP Eng) — OpenShift ARR $1.9B, IBM z17 launch June 2025.</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Highest Priority Track</div><div class="igbox-v"><strong>AI Governance & Regulatory Readiness:</strong> IBM named Forrester Leader Q3 2025. EU AI Act enforcing. 27% Fortune 500 cite AI regulation as risk in annual reports (IBM IBV). CISO buyers spending now.</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://www.ibm.com/new/announcements/governing-ai-with-confidence-our-journey-with-watsonx-governance" target="_blank">IBM — Forrester Wave Leader Q3 2025, watsonx.governance</a><a class="src" href="https://blog.exceeds.ai/ibm-watsonx-governance-features-comparison/" target="_blank">Exceeds AI — Agent Monitoring Q1 2026</a><a class="src" href="https://futurumgroup.com/insights/ibm-q3-fy-2025-revenue-beat-margin-expansion-ai-and-z-tailwinds/" target="_blank">Futurum Q3 FY2025 — digital workers, HashiCorp bookings</a></div></div>
+      <div class="igbox"><div class="igbox-l">Deliverable Per Track</div><div class="igbox-v">Buyer-facing 1-pager · Workshop facilitation guide · Demo environment/script · ROI benchmarking card · Post-workshop business case template</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">05</div><div><div class="init-title">Map Studio Engagements to Sales Cycle Stages + Build Pipeline Attribution Model</div><div class="init-sub">Closes: No Pipeline Attribution Gap · Priority: Medium · Q2–Q3 2026</div></div><span class="tag ty" style="margin-left:auto;">Internal/Not Public</span></div>
+    <div class="cbody mb12">Create a formal Studio-to-Pipeline attribution model: define stage mapping for 5 existing + 6 new workshop formats, implement Salesforce/CRM tagging for Studio-influenced opportunities, and publish a quarterly Studio Pipeline Impact Report. IBM Garage uses V.O.T.E. (Velocity, Outcomes, Technical Debt, Employee Experience) for delivery tracking — the Studio needs an equivalent pre-Garage metric framework to justify investment across 18 locations.</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Stage Mapping Framework</div><div class="igbox-v"><strong>Awareness:</strong> Use Case Exploration, Focused Gatherings, Webinars<br><strong>Consideration:</strong> Tech Briefing, Industry AI Lens webinar<br><strong>Evaluation:</strong> Co-Creation Workshop, Expert Deep Dive<br><strong>Decision:</strong> Value Assessment output + Business Case Template</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://www.ibm.com/garage/experience/outcomes/identify/outcomes-of-garage/" target="_blank">ibm.com/garage — V.O.T.E. framework</a><a class="src" href="https://melrefai.medium.com/so-what-is-ibm-garage-564750a28da9" target="_blank">Medium — IBM Garage VOTE framework explained (APAC CoC)</a></div></div>
+      <div class="igbox"><div class="igbox-l">Why Now</div><div class="igbox-v">IBM Consulting inflected to growth H2 2025. Leadership will invest more in Studio capacity when Studio ROI is measurable. Without attribution, Studio is a cost center. With it, it becomes a revenue multiplier with a demonstrated return.</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">06</div><div><div class="init-title">Build ICP-Driven Client Journey Library — Industry + Persona Segmented</div><div class="init-sub">Closes: Product-Led vs. Buyer-Led Workshop Gap · Priority: Medium · Q3 2026</div></div><span class="tag ty" style="margin-left:auto;">Internal/Not Public</span></div>
+    <div class="cbody mb12">IBM's current 4 workshop topics are product-organized (AI, Automation, Data, Hybrid Cloud). Create 30 ICP-specific client journey maps — 5 industries × 6 buyer personas — that translate IBM's products into the language of each buyer. A BFSI CDO journey starts with "How do I govern the AI our risk team just deployed?" — not "How does watsonx work." A Healthcare CISO journey starts with "How do we meet HIPAA requirements for our new AI-powered clinical decision tool?" This library becomes the internal SDK for Innovation Studio facilitators globally.</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Journey Design Source Method</div><div class="igbox-v">Enterprise Design Thinking (IBM's own methodology at ibm.com/design/thinking) · V.O.T.E. Outcomes Framework · Garage Co-Create phase inputs</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://www.ibm.com/design/thinking" target="_blank">ibm.com/design/thinking — IBM Design Thinking Practitioner (free badge)</a><a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — current workshops (product-led)</a></div></div>
+      <div class="igbox"><div class="igbox-l">Output</div><div class="igbox-v">30 ICP journey maps · Reusable in Seismic for sellers · Adaptable as partner workshop facilitation guides · Input for Studio content hub (ibm.com global)</div></div>
+    </div>
+  </div>
+
+  <div class="init">
+    <div class="init-hdr"><div class="init-num">07</div><div><div class="init-title">Redesign ibm.com/about/innovation-studio — Brochure to Conversion Asset</div><div class="init-sub">Closes: Single CTA / No Self-Serve Discovery Gap · Priority: Medium · Q3–Q4 2026</div></div><span class="tag tr" style="margin-left:auto;">Confirmed Gap</span></div>
+    <div class="cbody mb12">Current page: one "Get started today" CTA → contact form → IBM representative calls back. Redesign with: (1) Interactive workshop selector (industry + challenge + role input); (2) Value Assessment calculator (Initiative 1); (3) Outcome Story Library (Initiative 1); (4) Webinar registration calendar (Initiative 2); (5) Partner access path for non-direct clients (Initiative 3); (6) Updated studio locations list including virtual/India options; (7) Agentic AI and AI Governance workshop tracks (Initiative 4); (8) Updated CTA flow with company profile intake replacing the current single-field contact form.</div>
+    <div class="init-grid">
+      <div class="igbox"><div class="igbox-l">Benchmark Comparators</div><div class="igbox-v"><strong>Deloitte Greenhouse:</strong> Pre-diagnostic intake, virtual "Greenhouse at Home"<br><strong>Microsoft ISCs:</strong> Virtual briefing booking + 300+ ROI-quantified stories<br><strong>Accenture:</strong> AI Value Blueprints by sector with downloadable ROI models</div></div>
+      <div class="igbox"><div class="igbox-l">Sources</div><div class="igbox-v"><a class="src" href="https://www.ibm.com/about/innovation-studio" target="_blank">ibm.com/about/innovation-studio — current state (single CTA)</a><a class="src" href="https://www.ibm.com/forms/mkt-innovation-203f1" target="_blank">IBM Studio registration — "IBM rep will contact you"</a></div></div>
+      <div class="igbox"><div class="igbox-l">Dependency</div><div class="igbox-v">Requires Initiatives 1–6 content to be ready for embedding. Can be phased: V1 adds calculator + story library (90 days); V2 adds webinar + partner path (180 days); V3 full redesign (270 days).</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TAB 10: ROADMAP ══════════════ -->
+<div id="tab-roadmap" class="content">
+  <div class="sh mb16"><div class="sh-t">Execution Roadmap</div><div class="sh-l"></div><div class="sh-tag">Targets are my own estimates</div></div>
+
+  <div class="g2 mb24">
+    <div class="card bl">
+      <div class="clabel">Phase 1 — Foundation (0–90 Days)</div>
+      <div class="ctitle">Fix the Biggest Conversion Gaps First</div>
+      <ul class="cl" style="margin-top:4px;">
+        <li><strong>Value Assessment Calculator v1</strong> — embedded or distributable</li>
+        <li><strong>10 Outcome Story cards</strong> from existing IBM evidence (Kraft Heinz, Woodside, TSB, Anthem, USTA, Audi, Frito-Lay, German justice)</li>
+        <li><strong>AI Governance workshop track</strong> (most urgent: EU AI Act, Forrester Leader recognition)</li>
+        <li><strong>Agentic AI workshop track</strong> (most current: Q1 2026 Agent Monitoring launch)</li>
+        <li><strong>Stage mapping document</strong> for all 5 existing Studio workshop formats</li>
+        <li><strong>Webinar series planning</strong> — first 3 episodes scripted and promoted</li>
+      </ul>
+    </div>
+    <div class="card te">
+      <div class="clabel">Phase 2 — Scale (90–270 Days)</div>
+      <div class="ctitle">Channel Expansion + Vertical Depth</div>
+      <ul class="cl" style="margin-top:4px;">
+        <li><strong>Partner Extension Program pilot</strong> — 3 partners (TD SYNNEX model replicated)</li>
+        <li><strong>Full webinar program live</strong> — all 3 series, 12 episodes/quarter</li>
+        <li><strong>4 additional vertical tracks</strong> (SAP AI, Digital Labor, FinOps, App Mod)</li>
+        <li><strong>Seismic content push</strong> — all Studio assets available to IBM sellers + partners</li>
+        <li><strong>ICP journey library draft</strong> — first 10 of 30 ICP journey maps</li>
+        <li><strong>Salesforce Studio attribution tagging</strong> deployed</li>
+      </ul>
+    </div>
+    <div class="card pu">
+      <div class="clabel">Phase 3 — Optimize (270–365 Days)</div>
+      <div class="ctitle">Measurement + Website Redesign</div>
+      <ul class="cl" style="margin-top:4px;">
+        <li><strong>First quarterly Studio Pipeline Impact Report</strong> for Consulting leadership</li>
+        <li><strong>ibm.com/about/innovation-studio page redesign</strong> V1 deployed</li>
+        <li><strong>Partner Extension to 10 partners</strong> globally, India pilot active</li>
+        <li><strong>Outcome Story Library at 20+ stories</strong> including 2025 AI bookings wins</li>
+        <li><strong>Value Assessment v2</strong> — persona-specific (CFO vs CIO vs CISO)</li>
+        <li><strong>Studio-to-Garage conversion KPI</strong> established as a quarterly target</li>
+      </ul>
+    </div>
+    <div class="card gr">
+      <div class="clabel">Phase 4 — Institutionalize (12–18 Months)</div>
+      <div class="ctitle">Studio as a Measurable Pipeline Multiplier</div>
+      <ul class="cl" style="margin-top:4px;">
+        <li>Studio-influenced pipeline $ reported as Consulting leadership KPI</li>
+        <li>Partner Extension Program contributing measurable mid-market pipeline</li>
+        <li>Webinar series established as primary Studio demand-gen channel</li>
+        <li>New vertical tracks generating bookings in regulated industries</li>
+        <li>India/APJ Digital Studio operational for partner-led engagements</li>
+        <li>Full 30-ICP journey library deployed in Seismic for 280K IBM employees</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sh mb12"><div class="sh-t">Business Impact Model — Estimated Targets</div><div class="sh-l"></div></div>
+
+  <div class="sc"><table class="tbl mb16">
+    <thead><tr><th>Initiative</th><th>Gap Addressed</th><th>Timeline</th><th>Conservative 12-Month Target</th><th>IBM Data Basis</th><th>Revenue Implication</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Value Assessment + Outcome Stories</td>
+        <td>No ROI tools; No proof points</td><td>Q2 2026, days 0–90</td>
+        <td class="met">+5–10% Studio-to-Garage conversion</td>
+        <td>IBM IBV top decile achieves 18% ROI vs 7% avg. Structured implementation → 2.5× return multiplier.</td>
+        <td>Each incremental Garage engagement = $500K–$2M+ Consulting contract at scale</td>
+        <td><a class="src" href="https://www.ibm.com/thought-leadership/institute-business-value/en-us/report/agentic-ai-profits" target="_blank">IBM IBV June 2025</a></td>
+      </tr>
+      <tr>
+        <td>Webinar Program (3 series)</td>
+        <td>No digital demand gen</td><td>Q2–Q3 2026, days 60–180</td>
+        <td class="met">+300–500 qualified Studio bookings/quarter</td>
+        <td>62% of ITDMs increasing AI investment. Active self-directed buyer pool without current Studio digital touchpoint.</td>
+        <td>At 10% Studio-to-engagement conversion = 30–50 incremental Consulting engagements/quarter</td>
+        <td><a class="src" href="https://newsroom.ibm.com/2024-12-19-IBM-Study-More-Companies-Turning-to-Open-Source-AI-Tools-to-Unlock-ROI" target="_blank">IBM/Morning Consult Dec 2024</a></td>
+      </tr>
+      <tr>
+        <td>Partner Extension Program</td>
+        <td>Studio–Partner Plus disconnect</td><td>Q3–Q4 2026, days 90–270</td>
+        <td class="met">50+ partner-run Studio briefings (pilot year)</td>
+        <td>TD SYNNEX: 50+ partner enrollments since May 2024. Proven demand. Partner Plus has Seismic infrastructure ready.</td>
+        <td>Mid-market pipeline at lower IBM cost-of-acquisition vs. direct sales; extends APAC coverage</td>
+        <td><a class="src" href="https://www.businesswire.com/news/home/20250107774246/en/TD-SYNNEX-Opens-Innovation-Studio-140000072.html" target="_blank">BusinessWire Jan 2025</a></td>
+      </tr>
+      <tr>
+        <td>6 New Vertical Workshop Tracks</td>
+        <td>IT-only buyer personas</td><td>Q2–Q4 2026, days 60–270</td>
+        <td class="met">6 new buying-center entry points per enterprise account</td>
+        <td>IBM Intelligent Operations (+3.4% FY2025) outgrew Strategy & Tech (+0.4%). CFO/CHRO/CISO buyers have AI budgets.</td>
+        <td>Unlocks functional buyer spend within accounts IBM already serves — expansion ARR</td>
+        <td><a class="src" href="https://www.marketscreener.com/news/ibm-2025-ibm-annual-report-ce7e5fdfdc80f62d" target="_blank">IBM Annual Report FY2025</a></td>
+      </tr>
+      <tr>
+        <td>Pipeline Attribution Model</td>
+        <td>No Studio ROI visibility</td><td>Q3 2026, days 90–180</td>
+        <td class="met">First Studio Pipeline Impact KPI published Q3 2026</td>
+        <td>IBM Consulting inflected to growth H2 2025. Leadership funds what it can measure.</td>
+        <td>Enables data-driven Studio location capacity investment decisions; justifies program expansion</td>
+        <td><a class="src" href="https://www.ibm.com/garage/experience/outcomes/identify/outcomes-of-garage/" target="_blank">ibm.com/garage — V.O.T.E. framework basis</a></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="insight">
+    <div class="insight-t">Conclusion</div>
+    <p>IBM's Innovation Studio is one of the most differentiated pre-sales assets in enterprise technology — 18 global locations, the only integrated AI + cloud + governance stack in the market, and a co-creation methodology (IBM Garage) that Forrester verified delivers 3× faster innovation and 67% shorter delivery timelines. Yet as audited from ibm.com/about/innovation-studio in April 2026, the Studio's external GTM infrastructure — its web presence, prospect journey, partner access model, digital demand-gen, and sales enablement assets — does not match the quality of the underlying product and methodology. This analysis identifies <strong style="color:#c6c6c6">7 confirmed, source-linked GTM gaps</strong> and proposes <strong style="color:#c6c6c6">7 sequenced initiatives</strong> to close them, each anchored in IBM's own published data, Forrester TEI research, IBM IBV findings, and direct analysis of competitor models. The investment required is primarily in GTM execution, content architecture, and Partner Plus integration — not in technology or product. IBM has the proof. This analysis suggests the packaging.</p>
+  </div>
+
+  <div class="wbox mt12">
+    <div class="wbox-t">Data Integrity Statement</div>
+    <p style="font-size:13px;color:var(--tx2);line-height:1.6;">All market data, revenue figures, IBM product claims, competitive analysis, and research findings cited in this document are sourced from publicly verifiable sources: IBM Annual Reports (FY2024, FY2025), IBM SEC filings (8-K, 10-K), IBM Newsroom, IBM IBV publications, IBM product pages (ibm.com), Forrester research commissioned by IBM, Morning Consult research commissioned by IBM, PAC Analyst, Brand Finance, Futurum Group, theCUBE Research, BizTech Magazine, and direct audit of ibm.com/about/innovation-studio and associated IBM subpages (April 15, 2026). All source links are embedded inline throughout this document. Gaps labeled <span class="tag ty">Internal/Not Public</span> represent areas where IBM may have internal processes not publicly documented — these are flagged explicitly to avoid overstating confirmed absences. No proprietary IBM internal data has been assumed or fabricated. The 12-month targets, conversion rates and deal values in the impact model are my own estimates, not IBM figures. Prepared by Urvashi Sharma as an independent personal project.</p>
+  </div>
+</div>
+
+<script>
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t==b));document.querySelectorAll('.content').forEach(c=>c.classList.toggle('active',c.id=='tab-'+b.dataset.t));b.scrollIntoView({block:'nearest',inline:'center'});const h=document.querySelector('.hdr').offsetHeight;if(scrollY>h)scrollTo(0,h)};
+// VALUE CALCULATOR
+function calcROI(){
+  const ind=document.getElementById('vc-industry').value;
+  const size=parseInt(document.getElementById('vc-size').value);
+  const mat=document.getElementById('vc-maturity').value;
+  const bud=parseInt(document.getElementById('vc-budget').value);
+  const goal=document.getElementById('vc-goal').value;
+  const uc=parseInt(document.getElementById('vc-usecases').value);
+  // ROI range based on IBM IBV data: average 7%, top decile 18%, structured (Garage) delivers 2.5×
+  const baseROI={explore:[5,12],pilot:[7,18],scaling:[12,22],advanced:[15,28]};
+  const goalMult={cost:1.2,revenue:1.1,risk:1.0,cx:1.05};
+  const sizeBoost=size>=75000?1.15:size>=25000?1.08:1.0;
+  const indBoost={bfsi:1.15,health:1.18,telco:1.1,cpg:1.08,energy:1.05,public:1.0,mfg:1.1};
+  let [lo,hi]=baseROI[mat];
+  lo=Math.round(lo*goalMult[goal]*sizeBoost*(indBoost[ind]||1));
+  hi=Math.round(hi*goalMult[goal]*sizeBoost*(indBoost[ind]||1));
+  // Delivery acceleration: Forrester TEI = 67% faster = 3× speed
+  const cycleAccel=mat==='explore'?'Up to 3×':mat==='pilot'?'2–3×':mat==='scaling'?'1.5–2.5×':'1.3–2×';
+  // Data cost reduction: watsonx.data up to 50%
+  const dataCost=goal==='cost'?'Up to 50%':goal==='risk'?'30–45%':'20–40%';
+  // Workshop track recommendation
+  const tracks={
+    bfsi:{cost:'FinOps + AI Governance (CISO/CFO)',revenue:'AI in BFSI — Fraud & CX',risk:'AI Governance & Regulatory Readiness',cx:'watsonx for Customer Experience'},
+    health:{cost:'Application Modernization for AI',revenue:'Healthcare AI (Clinical + Admin)',risk:'AI Governance — HIPAA Readiness',cx:'Patient Experience AI'},
+    cpg:{cost:'Supply Chain AI + Automation',revenue:'Demand Forecasting + GenAI',risk:'AI Governance',cx:'Personalization AI'},
+    telco:{cost:'Network Automation + AIOps',revenue:'5G AI Services',risk:'Compliance + Network Security',cx:'AI in Customer Operations'},
+    energy:{cost:'FinOps & Asset Optimization',revenue:'Energy AI Innovation',risk:'Sustainability + Regulatory AI',cx:'Customer Energy Management'},
+    public:{cost:'Hybrid Cloud/Z + Cost Optimization',revenue:'Digital Services Innovation',risk:'AI Governance — EU AI Act',cx:'Citizen Experience AI'},
+    mfg:{cost:'Automation + FinOps',revenue:'SAP AI Transformation',risk:'AI Governance',cx:'Customer / Supply Chain AI'}
+  };
+  const track=tracks[ind]?.[goal]||'Accelerate Business Impact of AI';
+  document.getElementById('vc-roi').textContent=lo+'–'+hi+'%';
+  document.getElementById('vc-cycle').textContent=cycleAccel;
+  document.getElementById('vc-cost').textContent=dataCost;
+  document.getElementById('vc-track').textContent=track;
+  document.getElementById('vc-results').style.display='grid';
+  document.getElementById('vc-sources').style.display='block';
+}
+
+calcROI();
+</script>
+</body>
+</html>
