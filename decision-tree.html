@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShareFile & MOVEit — Expert Decision Tree v3</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sf:#1D9E75; --sf-lt:#E1F5EE; --sf-dk:#0F6E56;
+  --mv:#2B6CB0; --mv-lt:#EBF4FF; --mv-dk:#1A4173;
+  --both:#6B46C1; --both-lt:#F3EEFF; --both-dk:#44337A;
+  --warn:#C05621; --warn-lt:#FFFAF0;
+  --gap:#9B2C2C; --gap-lt:#FFF5F5;
+  --bg:#F7F8FA; --card:#fff; --border:#E2E8F0; --border2:#CBD5E0;
+  --text:#1A202C; --muted:#718096; --light:#A0AEC0;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --r:10px;
+}
+body { font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* ── Header ── */
+.hdr { background:#fff; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:50; }
+.hdr-l h1 { font-size:16px; font-weight:700; letter-spacing:-.3px; }
+.hdr-l p { font-size:11px; color:var(--muted); margin-top:1px; }
+.pills { display:flex; gap:6px; flex-wrap:wrap; }
+.pill { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; border:1.5px solid; }
+.pill-sf   { background:var(--sf-lt); color:var(--sf); border-color:var(--sf); }
+.pill-mv   { background:var(--mv-lt); color:var(--mv); border-color:var(--mv); }
+.pill-both { background:var(--both-lt); color:var(--both); border-color:var(--both); }
+.pill-warn { background:var(--warn-lt); color:var(--warn); border-color:var(--warn); }
+.pill .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
+
+/* ── Layout ── */
+#app { max-width:720px; margin:0 auto; padding:24px 16px 60px; }
+
+/* ── Progress ── */
+#progress { display:flex; gap:4px; align-items:center; margin-bottom:20px; }
+.pb { height:4px; flex:1; border-radius:2px; background:var(--border); transition:background .3s; }
+.pb.done { background:var(--sf); }
+.pb.active { background:var(--mv); }
+#prog-label { font-size:11px; color:var(--light); margin-left:8px; white-space:nowrap; }
+
+/* ── Section badge ── */
+.sec-badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; background:var(--mv-lt); color:var(--mv); margin-bottom:10px; letter-spacing:.3px; }
+
+/* ── Question card ── */
+#q-card { background:var(--card); border:0.5px solid var(--border); border-radius:12px; padding:18px 20px 14px; margin-bottom:12px; }
+#q-text { font-size:16px; font-weight:600; color:var(--text); line-height:1.45; margin-bottom:6px; }
+#q-hint { font-size:13px; color:var(--muted); line-height:1.5; }
+
+/* ── Scores ── */
+#scores { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.sc { background:var(--card); border:0.5px solid var(--border); border-radius:var(--r); padding:10px 14px; }
+.sc-lbl { font-size:10px; font-weight:700; color:var(--light); margin-bottom:5px; text-transform:uppercase; letter-spacing:.4px; }
+.sc-track { height:6px; background:var(--border); border-radius:3px; margin-bottom:5px; overflow:hidden; }
+.sc-fill { height:100%; border-radius:3px; transition:width .4s ease; }
+.sc-num { font-size:20px; font-weight:700; }
+
+/* ── Choices ── */
+#choices { display:flex; flex-direction:column; gap:7px; margin-bottom:12px; }
+.ch { text-align:left; padding:12px 15px; background:var(--card); border:0.5px solid var(--border); border-radius:var(--r); cursor:pointer; font-size:13.5px; color:var(--text); font-family:inherit; line-height:1.4; transition:border-color .12s,background .12s; }
+.ch:hover { border-color:var(--border2); background:var(--bg); }
+.ch .src { font-size:10.5px; color:var(--light); display:block; margin-top:4px; border-top:0.5px solid var(--border); padding-top:4px; font-style:italic; }
+.ch .note { font-size:11px; color:var(--muted); display:block; margin-top:3px; line-height:1.4; }
+.ch .flag-sftp { color:var(--gap); font-weight:600; }
+.ch .flag-limit { color:var(--warn); font-weight:600; }
+
+/* ── Signals ── */
+#sigs-area { margin-bottom:12px; font-size:12px; display:none; }
+#sigs-btn { color:var(--mv); cursor:pointer; background:none; border:none; padding:0; font-family:inherit; font-size:12px; }
+#sigs-list { display:none; flex-wrap:wrap; gap:4px; margin-top:7px; }
+.sig { font-size:10.5px; padding:3px 9px; border-radius:12px; font-weight:600; }
+.sig-sf   { background:var(--sf-lt); color:var(--sf-dk); }
+.sig-mv   { background:var(--mv-lt); color:var(--mv-dk); }
+.sig-both { background:var(--both-lt); color:var(--both-dk); }
+.sig-warn { background:var(--warn-lt); color:var(--warn); }
+.sig-gap  { background:var(--gap-lt); color:var(--gap); }
+
+/* ── Nav ── */
+#nav { display:flex; gap:8px; margin-bottom:16px; }
+.nbtn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; font-size:13px; border-radius:var(--r); cursor:pointer; border:0.5px solid var(--border2); background:transparent; color:var(--text); font-family:inherit; transition:background .12s; }
+.nbtn:hover { background:var(--bg); }
+
+/* ── Source banner ── */
+.source-strip { font-size:11px; color:var(--light); background:var(--card); border:0.5px solid var(--border); border-radius:var(--r); padding:8px 14px; margin-bottom:16px; display:flex; align-items:center; gap:6px; }
+.source-strip b { color:var(--muted); }
+
+/* ── Result ── */
+#result { display:none; }
+.r-hero { display:flex; align-items:flex-start; gap:14px; margin-bottom:12px; }
+.r-icon { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.r-title { font-size:22px; font-weight:700; line-height:1.2; }
+.r-sub { font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:4px; }
+.r-scores { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.conf-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.conf-lbl { font-size:11px; color:var(--light); white-space:nowrap; }
+.conf-track { flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
+.conf-fill { height:100%; border-radius:4px; }
+.conf-pct { font-size:14px; font-weight:700; white-space:nowrap; }
+.cs-box { border-radius:var(--r); padding:12px 15px; margin-bottom:14px; }
+.cs-title { font-size:12px; font-weight:700; margin-bottom:6px; }
+.cs-talk { font-size:13px; line-height:1.55; font-style:italic; }
+.r-section { margin-bottom:14px; }
+.r-section h3 { font-size:10px; font-weight:700; color:var(--light); margin-bottom:7px; text-transform:uppercase; letter-spacing:.7px; }
+.r-item { font-size:13px; color:var(--text); padding:6px 0; border-bottom:0.5px solid var(--border); line-height:1.4; display:flex; gap:8px; }
+.r-item:last-child { border-bottom:none; }
+.r-icon-sm { font-size:14px; flex-shrink:0; margin-top:1px; }
+.flag-item { font-size:12px; padding:5px 0; border-bottom:0.5px solid var(--border); line-height:1.4; display:flex; gap:7px; }
+.flag-item:last-child { border-bottom:none; }
+.btn-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+
+/* correction callout */
+.correction { background:#FFF5F5; border:1px solid #FC8181; border-radius:8px; padding:8px 12px; font-size:11.5px; color:var(--gap); margin-bottom:10px; display:flex; gap:6px; line-height:1.5; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-l">
+    <h1>ShareFile &amp; MOVEit — Expert Decision Tree</h1>
+    <p>v3.0 · By Urvashi Sharma</p>
+  </div>
+  <div class="pills">
+    <span class="pill pill-sf"><span class="dot"></span>ShareFile</span>
+    <span class="pill pill-mv"><span class="dot"></span>MOVEit</span>
+    <span class="pill pill-both"><span class="dot"></span>Both</span>
+    <span class="pill pill-warn"><span class="dot"></span>Discovery needed</span>
+  </div>
+</div>
+
+<div id="app">
+  <div class="source-strip">
+    <b>Note:</b> Prototype for illustration. Customer names and references have been removed. Not an official Progress tool.
+  </div>
+
+  <div id="progress"></div>
+
+  <div id="q-card">
+    <div class="sec-badge" id="sec-name">Qualification</div>
+    <div id="q-text">Loading…</div>
+    <div id="q-hint"></div>
+  </div>
+
+  <div id="scores">
+    <div class="sc">
+      <div class="sc-lbl">ShareFile fit</div>
+      <div class="sc-track"><div class="sc-fill" id="sf-fill" style="width:0%;background:var(--sf)"></div></div>
+      <div class="sc-num" id="sf-num" style="color:var(--sf)">0%</div>
+    </div>
+    <div class="sc">
+      <div class="sc-lbl">MOVEit fit</div>
+      <div class="sc-track"><div class="sc-fill" id="mv-fill" style="width:0%;background:var(--mv)"></div></div>
+      <div class="sc-num" id="mv-num" style="color:var(--mv)">0%</div>
+    </div>
+  </div>
+
+  <div id="choices"></div>
+
+  <div id="sigs-area">
+    <button id="sigs-btn" onclick="toggleSigs()">&#127991; <span id="sig-count">0</span> signals — view</button>
+    <div id="sigs-list"></div>
+  </div>
+
+  <div id="nav">
+    <button class="nbtn" id="back-btn" onclick="goBack()" style="display:none">&#8592; Back</button>
+    <button class="nbtn" id="restart-btn" onclick="restart()" style="display:none;margin-left:auto">&#x21BA; Restart</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// QUESTION TREE — each choice has:
+//   sfD / mvD  = score deltas (signed integers)
+//   signals    = array of {t, label} for signal tracking
+//   note       = expert note shown under the choice 
+//   src        = source citation
+//   next       = question ID to jump to (null = end)
+//   flags      = array of special flags: 'mandatory_gap','discovery_gap','se_escalation','product_gap','file_limit'
+// ─────────────────────────────────────────────────────────────────────────────
+const TREE = [
+  // ── Q1: CUSTOMER TYPE ──────────────────────────────────────────────────────
+  {
+    id:'customer_type', section:'Customer context',
+    q:'What type of opportunity is this?',
+    hint:'Sets the baseline context. Existing customers carry implicit product fit evidence.',
+    choices:[
+      { label:'Net new customer', signals:[], sfD:0, mvD:0, next:'industry' },
+      { label:'Existing ShareFile customer — expansion or upsell', signals:[{t:'sf',label:'Existing SF'}], sfD:15, mvD:0, next:'industry',
+        note:'Proven SF fit. Focus discovery on automation/protocol gaps for MOVEit cross-sell.' },
+      { label:'Existing MOVEit customer — expansion or upsell', signals:[{t:'mv',label:'Existing MV'}], sfD:0, mvD:15, next:'industry',
+        note:'Proven MV fit. Focus discovery on client-facing portal needs for SF cross-sell.' },
+      { label:'Competitive replacement / migration', signals:[{t:'warn',label:'Competitive'}], sfD:0, mvD:0, next:'competitor',
+        note:'Competitor choice is the strongest early signal. Routes to competitor question.' },
+    ]
+  },
+
+  // ── Q2: COMPETITOR ─────────────────────────────────────────────────────────
+  {
+    id:'competitor', section:'Competitive intel',
+    q:'Which solution is the customer replacing?',
+    hint:'The replaced product reveals what the customer currently has and what is missing.',
+    choices:[
+      { label:'IBM Sterling / Connect:Direct', signals:[{t:'mv',label:'IBM→MOVEit'}], sfD:5, mvD:20, next:'industry',
+        note:'If vault is the gap → SF. If protocol automation is the gap → MV.' },
+      { label:'Box / Dropbox / Egnyte', signals:[{t:'sf',label:'Box→SF'}], sfD:20, mvD:0, next:'industry',
+        note:'Consumer-grade tools. SF wins on compliance depth, e-signature, and purpose-built client portals.' },
+      { label:'OpenText / Kiteworks', signals:[{t:'sf',label:'OpenText→SF'}], sfD:15, mvD:5, next:'industry',
+        note:'Secure content management overlap. SF vault/archiving and branding are differentiators.' },
+      { label:'CyberArk Secure File Exchange', signals:[{t:'sf',label:'CyberArk→SF'}], sfD:15, mvD:5, next:'industry',
+        note:'Vault, archiving and user scale are the deciding factors here.' },
+      { label:'Legacy FTP / homegrown scripts', signals:[{t:'mv',label:'FTP→MOVEit'}], sfD:5, mvD:20, next:'industry',
+        note:'FTP consolidation is the classic MOVEit play — security hardening, centralised audit, compliance reporting.' },
+      { label:'GoAnywhere / GlobalSCAPE / Axway', signals:[{t:'mv',label:'MFT→MOVEit'}], sfD:0, mvD:20, next:'industry',
+        note:'Direct MFT replacement. Protocol parity and Automation workflow capability are decisive.' },
+    ]
+  },
+
+  // ── Q3: INDUSTRY ───────────────────────────────────────────────────────────
+  {
+    id:'industry', section:'Industry pattern',
+    q:'What industry is the customer in?',
+    hint:'Industry drives typical requirement patterns. Use as a signal, never as a decision — individual requirements always override.',
+    choices:[
+      { label:'Banking / Financial services', signals:[{t:'both',label:'Banking'}], sfD:8, mvD:8, next:'buyer',
+        note:'Both products common. Client portals → SF. Payment/treasury automation → MV.' },
+      { label:'Healthcare / Life sciences', signals:[{t:'sf',label:'Healthcare'}], sfD:12, mvD:5, next:'buyer',
+        note:'HIPAA + patient portals → SF primary. Claims processing / EHR integration → MV cross-sell.' },
+      { label:'Government / Public sector', signals:[{t:'mv',label:'Government'}], sfD:5, mvD:15, next:'buyer',
+        note:'On-prem mandate, data sovereignty, HA, automation → MV primary.' },
+      { label:'Manufacturing / Supply chain / Logistics', signals:[{t:'mv',label:'Manufacturing'}], sfD:0, mvD:20, next:'buyer',
+        note:'EDI (AS2/AS4), SAP/ERP, B2B partner exchange → strong MOVEit fit. ShareFile has no AS2 support.' },
+      { label:'Professional services / Legal / Accounting', signals:[{t:'sf',label:'Prof. Services'}], sfD:20, mvD:0, next:'buyer',
+        note:'Client collaboration, e-signature, document management → ShareFile primary.' },
+      { label:'IT services / MSP / Technology', signals:[{t:'warn',label:'IT/MSP — qualify carefully'}], sfD:5, mvD:10, next:'buyer',
+        note:'⚠ An SF inquiry can re-qualify to MOVEit when SFTP is mandatory. The SFTP question is the decisive swing here.' },
+      { label:'Insurance', signals:[{t:'both',label:'Insurance'}], sfD:10, mvD:10, next:'buyer',
+        note:'Agent portals (SF) + claims/policy batch automation (MV) — both products common.' },
+      { label:'Other / Unknown', signals:[], sfD:0, mvD:0, next:'buyer' },
+    ]
+  },
+
+  // ── Q4: BUYER ──────────────────────────────────────────────────────────────
+  {
+    id:'buyer', section:'Buyer persona',
+    q:'Who is the primary buyer or internal champion?',
+    hint:'The buyer role reveals what they optimise for. Do not qualify on procurement contact alone.',
+    choices:[
+      { label:'IT Security or Compliance officer', signals:[{t:'both',label:'Security buyer'}], sfD:5, mvD:10, next:'initiator',
+        note:'Focus: audit requirements, encryption, access control, compliance certifications. Both products meet most compliance frameworks.' },
+      { label:'IT Operations / Infrastructure team', signals:[{t:'mv',label:'IT Ops buyer'}], sfD:0, mvD:15, next:'initiator',
+        note:'Automation, monitoring, protocol management, HA mindset → MOVEit primary. Ask about existing SFTP/FTP infrastructure.' },
+      { label:'Line of business / department head', signals:[{t:'sf',label:'LoB buyer'}], sfD:15, mvD:0, next:'initiator',
+        note:'UX, self-service, client experience → ShareFile primary.' },
+      { label:'CIO / CTO / Executive sponsor', signals:[{t:'both',label:'Executive'}], sfD:5, mvD:5, next:'initiator',
+        note:'Platform consolidation, single-vendor TCO story. Present both as Progress Software portfolio — vendor reduction argument.' },
+      { label:'Procurement / Finance', signals:[{t:'warn',label:'Procurement only'}], sfD:0, mvD:0, next:'initiator',
+        note:'⚠ Flag: price-driven buyer. Identify the technical champion before qualifying the product.' },
+    ]
+  },
+
+  // ── Q5: INITIATOR — most decisive ─────────────────────────────────────────
+  {
+    id:'initiator', section:'Transfer initiator  ★ most decisive question',
+    q:'Who or what initiates the file transfers?',
+    hint:'This single question is the most reliable product qualifier. Human = ShareFile. System = MOVEit. Both = cross-sell.',
+    choices:[
+      { label:'Humans — business users, clients, or partners clicking upload / share', signals:[{t:'sf',label:'Human initiator'}], sfD:25, mvD:-10, next:'external',
+        note:'Core ShareFile use case.' },
+      { label:'Systems / applications — scheduled jobs, ERP, scripts, APIs', signals:[{t:'mv',label:'System initiator'}], sfD:-10, mvD:25, next:'protocols',
+        note:'Core MOVEit use case.' },
+      { label:'Both humans AND systems (e.g. clients upload → backend processes files)', signals:[{t:'both',label:'Human+System'}], sfD:15, mvD:15, next:'external',
+        note:'Classic cross-sell pattern. ShareFile for user-facing layer, MOVEit for automation backend.' },
+      { label:'Not sure — need to discover', signals:[{t:'warn',label:'Initiator unknown'}], sfD:0, mvD:0, next:'external',
+        flags:['discovery_gap'], note:'Discovery gap. Ask: "Once a file arrives, does a person act on it, or does a system automatically pick it up?"' },
+    ]
+  },
+
+  // ── Q6: EXTERNAL USERS ─────────────────────────────────────────────────────
+  {
+    id:'external', section:'External access',
+    q:'Are external parties involved in file exchange?',
+    hint:'External human users = ShareFile. External system-to-system (B2B/SFTP) = MOVEit.',
+    choices:[
+      { label:'Yes — clients or partners upload/download files (human interaction)', signals:[{t:'sf',label:'External humans'}], sfD:20, mvD:0, next:'collaboration',
+        note:'External human access is ShareFile\'s core design purpose.' },
+      { label:'Yes — external systems exchange files via SFTP, AS2, or API (B2B)', signals:[{t:'mv',label:'External B2B systems'}], sfD:0, mvD:20, next:'protocols',
+        note:'B2B system-to-system file exchange is core MOVEit territory. AS2/AS4 = MOVEit only.' },
+      { label:'Yes — both human clients AND external systems', signals:[{t:'both',label:'External both'}], sfD:15, mvD:15, next:'collaboration',
+        note:'Both products needed. Qualify each layer separately.' },
+      { label:'No — internal only', signals:[], sfD:0, mvD:5, next:'automation',
+        note:'Slight MV lean (internal automation is common). Check if there is any external reporting or delivery requirement.' },
+    ]
+  },
+
+  // ── Q7: COLLABORATION ──────────────────────────────────────────────────────
+  {
+    id:'collaboration', section:'Collaboration & vault',
+    q:'What client-facing collaboration capabilities are needed?',
+    hint:'These capabilities are ShareFile-specific. No MOVEit equivalent exists for any of these.',
+    choices:[
+      { label:'Branded client portal — external users log in to access/share files', signals:[{t:'sf',label:'Client portal'}], sfD:25, mvD:0, next:'workflow',
+        note:'ShareFile: customer logo shown. Available OOB. No MOVEit equivalent.' },
+      { label:'Secure vault / document archiving with retention policies', signals:[{t:'sf',label:'Secure vault'}], sfD:20, mvD:5, next:'workflow',
+        note:'ShareFile archiving with retention policies is available OOB.' },
+      { label:'File requests — collecting documents from external clients inbound', signals:[{t:'sf',label:'File requests'}], sfD:15, mvD:0, next:'workflow',
+        note:'ShareFile native feature. Clients upload without needing full accounts. No MOVEit equivalent.' },
+      { label:'Document co-editing, commenting, or version control', signals:[{t:'sf',label:'Co-editing'}], sfD:15, mvD:0, next:'workflow',
+        note:'ShareFile supports co-editing and versioning. MOVEit treats files as transfer objects — no editing or collaboration.' },
+      { label:'Basic send/receive — no portal or collaboration features needed', signals:[], sfD:5, mvD:5, next:'workflow' },
+    ]
+  },
+
+  // ── Q8: WORKFLOW / e-SIGN ──────────────────────────────────────────────────
+  {
+    id:'workflow', section:'Workflow & e-signature',
+    q:'Are document workflows or e-signatures required?',
+    hint:'e-Signature and approval workflows are ShareFile-only. No MOVEit equivalent. If mandatory and opportunity leans MV, this is a product gap.',
+    choices:[
+      { label:'Multi-stage approval or review workflows', signals:[{t:'sf',label:'Approval workflows'}], sfD:15, mvD:0, next:'protocols',
+        note:'ShareFile: built-in workflow engine, automated workflows OOB. Also Podio integration available.' },
+      { label:'e-Signature is mandatory in the process', signals:[{t:'sf',label:'e-Signature'}], sfD:15, mvD:-10, next:'protocols',
+        note:'ShareFile ONLY — RightSignature native integration. MOVEit has NO e-signature capability. If mandatory in a MV-leaning deal → escalate to SE.' },
+      { label:'Document collection / file requests from clients', signals:[{t:'sf',label:'Doc collection'}], sfD:15, mvD:0, next:'protocols',
+        note:'ShareFile: file drop links and secure inbound collection.' },
+      { label:'No workflow or signing needed', signals:[], sfD:0, mvD:5, next:'protocols' },
+    ]
+  },
+
+  // ── Q9: PROTOCOLS — second most decisive ───────────────────────────────────
+  {
+    id:'protocols', section:'Transfer protocols  ★ critical — read notes',
+    q:'Which file transfer protocols are required?',
+    hint:'A single mandatory protocol requirement can override all other scores. Read each note carefully.',
+    choices:[
+      { label:'SFTP (SSH File Transfer Protocol) — explicitly required', signals:[{t:'gap',label:'SFTP required'}], sfD:-15, mvD:30, next:'automation',
+        flags:['mandatory_gap'],
+        note:'⚠ CRITICAL: ShareFile is NOT a native SFTP server. SF supports FTPS Implicit — NOT SFTP. A single mandatory SFTP requirement can make MOVEit the right product, even when SF scores higher overall.' },
+      { label:'FTPS (FTP over TLS/Implicit) — explicitly required', signals:[{t:'mv',label:'FTPS required'}], sfD:8, mvD:15, next:'automation',
+        note:'ShareFile DOES support FTPS Implicit. MOVEit also supports FTPS. If FTPS only (not SFTP), ShareFile remains viable — but MOVEit is more robust for automation use cases.' },
+      { label:'AS2 / AS4 / EDI — B2B trading partner protocols', signals:[{t:'mv',label:'AS2/EDI'}], sfD:0, mvD:25, next:'automation',
+        note:'MOVEit only. No workaround in ShareFile.' },
+      { label:'HTTPS / web-based only — no additional protocol requirement', signals:[{t:'sf',label:'HTTPS only'}], sfD:15, mvD:0, next:'automation',
+        note:'ShareFile primary transport is HTTPS/SSL. Web-only = clear ShareFile indicator.' },
+      { label:'Multiple protocols required — including SFTP alongside web/HTTPS', signals:[{t:'both',label:'Multi-protocol'}], sfD:5, mvD:20, next:'automation',
+        note:'If SFTP is one of the required protocols, MOVEit is needed for that component. ShareFile can cover the web/HTTPS layer.' },
+      { label:'Protocols not specified yet', signals:[{t:'warn',label:'Protocols TBD'}], sfD:0, mvD:0, next:'automation',
+        flags:['discovery_gap'], note:'Discovery gap. Ask: "Do any backend systems or trading partners require SFTP, FTPS, or AS2 to exchange files?"' },
+    ]
+  },
+
+  // ── Q10: AUTOMATION ────────────────────────────────────────────────────────
+  {
+    id:'automation', section:'Automation & file size',
+    q:'What automation, scheduling, or file volume requirements are specified?',
+    hint:'Scheduled batch and high-volume automation are MOVEit\'s core use case. Note: ShareFile has a 100GB per-file limit — a real, documented constraint.',
+    choices:[
+      { label:'Scheduled batch transfers — time-based or cron-style', signals:[{t:'mv',label:'Scheduled batch'}], sfD:0, mvD:20, next:'deployment',
+        note:'MOVEit Automation task scheduler. ShareFile has webhook/notification support but is not purpose-built for scheduled batch.' },
+      { label:'Event-driven / trigger-based transfer automation', signals:[{t:'mv',label:'Event-driven'}], sfD:5, mvD:20, next:'deployment',
+        note:'MOVEit Automation event triggers. ShareFile supports notifications and webhooks but less powerful.' },
+      { label:'Files larger than 100GB are required', signals:[{t:'gap',label:'Files >100GB'}], sfD:-10, mvD:20, next:'deployment',
+        flags:['file_limit'],
+        note:'⚠ ShareFile LIMIT: 100GB per file per share. This was missing from prior versions of this tool. If files exceed 100GB, ShareFile cannot be the primary recommendation. MOVEit has no file size restriction.' },
+      { label:'Complex workflow orchestration with pre/post processing', signals:[{t:'mv',label:'Orchestration'}], sfD:0, mvD:20, next:'deployment',
+        note:'MOVEit Automation visual task designer. Example: decrypt → validate → transfer → notify in one workflow. ShareFile automation is simpler webhook/Podio based.' },
+      { label:'No automation — ad hoc, user-initiated only', signals:[{t:'sf',label:'No automation'}], sfD:10, mvD:0, next:'deployment' },
+    ]
+  },
+
+  // ── Q11: DEPLOYMENT ────────────────────────────────────────────────────────
+  {
+    id:'deployment', section:'Deployment model',
+    q:'What deployment model and availability requirements are specified?',
+    hint:'Both products support SaaS, on-prem, and hybrid — but with different maturity. ShareFile on-prem uses StorageZone Controllers. Both have HA options.',
+    choices:[
+      { label:'SaaS / cloud-hosted only — no on-prem components', signals:[{t:'sf',label:'SaaS'}], sfD:15, mvD:5, next:'compliance',
+        note:'ShareFile is cloud-native SaaS (primary mode). MOVEit Cloud also exists but is less commonly deployed.' },
+      { label:'On-premises required — data sovereignty or security mandate', signals:[{t:'mv',label:'On-prem mandate'}], sfD:5, mvD:20, next:'compliance',
+        note:'CORRECTED: ShareFile DOES support on-prem storage via StorageZone Controllers. Previous version incorrectly implied SF was SaaS-only. Both products support on-prem, but MOVEit is more natively self-hosted.' },
+      { label:'Hybrid — on-prem storage AND cloud components', signals:[{t:'both',label:'Hybrid'}], sfD:8, mvD:15, next:'compliance',
+        note:'ShareFile StorageZones enable hybrid storage alongside cloud. MOVEit also supports hybrid natively.' },
+      { label:'High availability / 99.9% SLA / clustering required', signals:[{t:'mv',label:'HA/99.9%'}], sfD:5, mvD:20, next:'compliance',
+        note:'CORRECTED: ShareFile DOES have HA via StorageZone HA deployment. Previous version overstated this gap. MOVEit active-active clustering is more robust for enterprise HA requirements.' },
+      { label:'No specific deployment requirement stated', signals:[], sfD:5, mvD:5, next:'compliance' },
+    ]
+  },
+
+  // ── Q12: COMPLIANCE ────────────────────────────────────────────────────────
+  {
+    id:'compliance', section:'Compliance & security',
+    q:'Which compliance or security requirements are explicitly stated?',
+    hint:'Both products hold major compliance certifications. The key differentiators are: non-repudiation (MOVEit only), watermarking/DLP (ShareFile stronger), BYOK (both confirmed).',
+    choices:[
+      { label:'PCI-DSS — payment card data flows through file transfers', signals:[{t:'mv',label:'PCI-DSS'}], sfD:8, mvD:15, next:'integration',
+        note:'ShareFile: PCI in Trust Centre. MOVEit: native PCI for payment file transfers. Both compliant; MV preferred for payment automation.' },
+      { label:'Non-repudiation / cryptographic proof of transfer delivery', signals:[{t:'mv',label:'Non-repudiation'}], sfD:0, mvD:20, next:'integration',
+        note:'MOVEit only — tamper-evident logging with cryptographic proof. If this is mandatory in an SF-leaning deal → product gap → SE review.' },
+      { label:'Document watermarking, IRM, or DLP content policies', signals:[{t:'sf',label:'Watermarking/DLP'}], sfD:15, mvD:0, next:'integration',
+        note:'ShareFile ONLY: dynamic watermarking OOB. DLP via ICAP integration. No MOVEit equivalent.' },
+      { label:'HIPAA — healthcare data in transfers or portals', signals:[{t:'both',label:'HIPAA'}], sfD:10, mvD:10, next:'integration',
+        note:'Both products are HIPAA capable. SF for patient portals and document exchange; MV for claims processing and EHR system integration.' },
+      { label:'SOX / FINRA / financial audit trail requirements', signals:[{t:'both',label:'SOX/FINRA'}], sfD:10, mvD:10, next:'integration',
+        note:'Both products provide audit logs. SF: usage/access/transfer reports. MV: tamper-evident transfer logs. SF also provides 6-month change history.' },
+      { label:'Customer-managed encryption keys (BYOK / CMEK)', signals:[{t:'sf',label:'BYOK/CMEK'}], sfD:12, mvD:8, next:'integration',
+        note:'CORRECTED: ShareFile DOES support customer-managed encryption keys. Previous version did not include this. Both products support key management.' },
+      { label:'GDPR / data residency (EU or specific country)', signals:[{t:'both',label:'GDPR'}], sfD:8, mvD:8, next:'integration',
+        note:'ShareFile: EU-based storage zones, GDPR compliant. MOVEit: on-prem satisfies data residency.' },
+      { label:'No specific compliance requirements stated', signals:[], sfD:0, mvD:0, next:'integration' },
+    ]
+  },
+
+  // ── Q13: INTEGRATION ───────────────────────────────────────────────────────
+  {
+    id:'integration', section:'Integration requirements',
+    q:'What integration requirements are specified?',
+    hint:'M365/Salesforce = ShareFile native. ERP/SAP/SIEM = MOVEit stronger. Both have REST APIs. AD/SAML/MFA = both confirmed.',
+    choices:[
+      { label:'ERP / SAP / core banking / CRM system integration', signals:[{t:'mv',label:'ERP/SAP'}], sfD:0, mvD:20, next:'risk',
+        note:'System-to-system backend integration. MOVEit REST API + scripting + connectors.' },
+      { label:'Microsoft 365 / SharePoint / Teams / Outlook', signals:[{t:'sf',label:'M365 native'}], sfD:15, mvD:0, next:'risk',
+        note:'ShareFile: native Outlook plugin, Teams, Google Workspace integration confirmed. No MOVEit equivalent.' },
+      { label:'SIEM / Splunk / centralised log management', signals:[{t:'mv',label:'SIEM'}], sfD:5, mvD:15, next:'risk',
+        note:'ShareFile: native threat detection alerts + SIEM via API only. MOVEit: syslog export + REST API. MOVEit is stronger here.' },
+      { label:'Cloud storage — Azure Blob, AWS S3, Azure Data Lake, Snowflake', signals:[{t:'warn',label:'Cloud storage — check gaps'}], sfD:5, mvD:12, next:'risk',
+        flags:['product_gap'],
+        note:'⚠ PRODUCT GAP (both): MOVEit does NOT natively support Azure Data Lake or Snowflake (confirmed partial/customisation). ShareFile also lacks this. Requires PowerShell workaround. Flag before proposing.' },
+      { label:'Active Directory / Azure Entra / SAML / MFA / OAuth 2.0', signals:[{t:'both',label:'AD/SSO/MFA'}], sfD:8, mvD:8, next:'risk',
+        note:'Both confirmed. ShareFile: AD, Azure AD, SAML 2.0/3.0, MFA, OAuth 2.0. All OOB.' },
+      { label:'Salesforce or other CRM', signals:[{t:'sf',label:'Salesforce'}], sfD:12, mvD:5, next:'risk',
+        note:'ShareFile: native Salesforce connector confirmed. MOVEit: via REST API only.' },
+      { label:'REST API for custom business application integration', signals:[{t:'both',label:'REST API'}], sfD:7, mvD:8, next:'risk',
+        note:'ShareFile: full REST API confirmed. MOVEit: REST + SOAP APIs.' },
+      { label:'No specific integration requirements stated', signals:[], sfD:0, mvD:0, next:'risk' },
+    ]
+  },
+
+  // ── Q14: RISK ──────────────────────────────────────────────────────────────
+  {
+    id:'risk', section:'Risk assessment',
+    q:'Are there any risk flags or discovery gaps?',
+    hint:'A single mandatory gap overrides all other scores. Do not skip this question.',
+    choices:[
+      { label:'Mandatory requirement the recommended product cannot meet', signals:[{t:'gap',label:'Mandatory gap ★'}], sfD:-20, mvD:-20, next:null,
+        flags:['mandatory_gap'], note:'STOP. Do not proceed to proposal. SE escalation required. A single mandatory requirement can override a score advantage.' },
+      { label:'Missing budget, timeline, or named decision-maker', signals:[{t:'warn',label:'Unqualified'}], sfD:0, mvD:0, next:null,
+        flags:['discovery_gap'], note:'Unqualified opportunity. Run MEDDIC/BANT discovery before recommending any product.' },
+      { label:'Integration requirement neither product supports natively', signals:[{t:'warn',label:'Product gap — both'}], sfD:-10, mvD:-10, next:null,
+        flags:['product_gap'], note:'Known example: Azure Data Lake / Snowflake. Confirm workaround feasibility and cost with SE before proposing.' },
+      { label:'Technical complexity requires Sales Engineer review', signals:[{t:'warn',label:'SE escalation'}], sfD:0, mvD:0, next:null,
+        flags:['se_escalation'], note:'Escalate if: HA clustering, AS2 B2B with specific trading partners, custom scripting, or any requirement that partially matched ("Partial/Customisation" responses).' },
+      { label:'No risk flags — opportunity is clearly understood', signals:[{t:'sf',label:'Low risk'},{t:'mv',label:'Low risk'}], sfD:10, mvD:10, next:null },
+    ]
+  },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+const S = { step:0, history:[], sfScore:0, mvScore:0, signals:[], answers:{}, notes:[], flags:[] };
+
+function clamp(v){ return Math.max(0, Math.min(150, v)); }
+function pct(v){ return Math.min(Math.round(v/1.5), 100); }
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function render(){
+  const cur = TREE[S.step];
+  if(!cur){ showResult(); return; }
+
+  // progress
+  const pb = document.getElementById('progress');
+  pb.innerHTML = TREE.map((t,i)=>
+    `<div class="pb ${i<S.step?'done':i===S.step?'active':''}"></div>`
+  ).join('') + `<span id="prog-label">${S.step+1} / ${TREE.length}</span>`;
+
+  document.getElementById('sec-name').textContent = cur.section;
+  document.getElementById('q-text').textContent = cur.q;
+  document.getElementById('q-hint').textContent = cur.hint || '';
+
+  // choices
+  const cc = document.getElementById('choices');
+  cc.innerHTML = cur.choices.map((ch,i)=>`
+    <button class="ch" onclick="choose(${i})">
+      <span>${ch.label}</span>
+      ${ch.src ? `<span class="src">Source: ${ch.src}</span>` : ''}
+      ${ch.note ? `<span class="note ${ch.flags&&ch.flags.includes('mandatory_gap')?'flag-sftp':ch.flags&&ch.flags.includes('file_limit')?'flag-limit':''}">${ch.note}</span>` : ''}
+    </button>`
+  ).join('');
+
+  // scores
+  const sf = pct(S.sfScore), mv = pct(S.mvScore);
+  document.getElementById('sf-fill').style.width = sf+'%';
+  document.getElementById('mv-fill').style.width = mv+'%';
+  document.getElementById('sf-num').textContent = sf+'%';
+  document.getElementById('mv-num').textContent = mv+'%';
+
+  // signals
+  const sa = document.getElementById('sigs-area');
+  if(S.signals.length){ sa.style.display='block'; document.getElementById('sig-count').textContent=S.signals.length; }
+
+  document.getElementById('back-btn').style.display = S.step>0?'inline-flex':'none';
+  document.getElementById('restart-btn').style.display = S.step>0?'inline-flex':'none';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('q-card').style.display = 'block';
+  document.getElementById('scores').style.display = 'grid';
+  document.getElementById('choices').style.display = 'flex';
+}
+
+function choose(idx){
+  const cur = TREE[S.step], ch = cur.choices[idx];
+  S.history.push({ step:S.step, sfScore:S.sfScore, mvScore:S.mvScore, signals:[...S.signals], notes:[...S.notes], flags:[...S.flags] });
+  S.sfScore = clamp(S.sfScore+(ch.sfD||0));
+  S.mvScore = clamp(S.mvScore+(ch.mvD||0));
+  S.answers[cur.id] = { label:ch.label, note:ch.note, src:ch.src };
+  if(ch.signals) S.signals.push(...ch.signals);
+  if(ch.note) S.notes.push({ section:cur.section, note:ch.note, src:ch.src||'' });
+  if(ch.flags) S.flags.push(...ch.flags);
+  if(ch.next){ const ni=TREE.findIndex(t=>t.id===ch.next); S.step=ni>=0?ni:S.step+1; }
+  else { S.step=TREE.length; }
+  render();
+}
+
+function goBack(){
+  if(!S.history.length) return;
+  const p=S.history.pop();
+  Object.assign(S,{sfScore:p.sfScore,mvScore:p.mvScore,signals:p.signals,notes:p.notes,flags:p.flags,step:p.step});
+  delete S.answers[TREE[S.step].id];
+  render();
+}
+
+function restart(){
+  Object.assign(S,{step:0,sfScore:0,mvScore:0,signals:[],history:[],answers:{},notes:[],flags:[]});
+  render();
+}
+
+function toggleSigs(){
+  const l=document.getElementById('sigs-list');
+  if(l.style.display==='none'||!l.style.display){
+    l.style.display='flex';
+    l.innerHTML=S.signals.map(s=>`<span class="sig sig-${s.t}">${s.label}</span>`).join('');
+    document.getElementById('sigs-btn').textContent='🏷 '+S.signals.length+' signals — hide';
+  } else {
+    l.style.display='none';
+    document.getElementById('sigs-btn').textContent='🏷 '+S.signals.length+' signals — view';
+  }
+}
+
+// ─── RESULT ───────────────────────────────────────────────────────────────────
+function showResult(){
+  document.getElementById('q-card').style.display='none';
+  document.getElementById('choices').style.display='none';
+  document.getElementById('scores').style.display='none';
+  document.getElementById('back-btn').style.display='none';
+  document.getElementById('restart-btn').style.display='inline-flex';
+
+  const sf=pct(S.sfScore), mv=pct(S.mvScore);
+  const gap=Math.abs(sf-mv);
+  const isBoth=gap<15&&sf>30&&mv>30;
+  const hasMandatoryGap=S.flags.includes('mandatory_gap');
+  const hasProductGap=S.flags.includes('product_gap');
+  const hasDiscovery=S.flags.includes('discovery_gap');
+  const hasSE=S.flags.includes('se_escalation');
+  const hasFileLimit=S.flags.includes('file_limit');
+  const hasWarn=S.signals.some(s=>s.t==='warn'||s.t==='gap');
+
+  // key corrections to surface
+  const corrections=[];
+  if(S.answers.deployment && (S.answers.deployment.label.includes('On-premises')||S.answers.deployment.label.includes('High availability'))){
+    corrections.push('Note: ShareFile DOES support on-prem storage (StorageZones) and HA deployment (StorageZone HA). Previous versions of this tool incorrectly implied otherwise. Both products support on-prem, but MOVEit is more natively self-hosted for enterprise HA.');
+  }
+  if(S.answers.protocols && S.answers.protocols.label.includes('FTPS')){
+    corrections.push('Note: ShareFile supports FTPS (Implicit). The critical distinction is FTPS (supported) vs SFTP (not supported as a native server). This was not clearly distinguished in earlier versions of this tool.');
+  }
+  if(S.answers.automation && S.answers.automation.label.includes('100GB')){
+    corrections.push('ShareFile 100GB/file limit was missing from previous versions of this tool. This is a real, documented constraint.');
+  }
+  if(S.answers.compliance && S.answers.compliance.label.includes('BYOK')){
+    corrections.push('ShareFile customer-managed encryption keys (BYOK/CMEK) were not included in previous versions.');
+  }
+
+  let rec, recColor, recBg, recEmoji, recSub, crossSell=null;
+
+  if(hasMandatoryGap){
+    rec='Product gap — SE review required before proposing';
+    recColor='var(--gap)'; recBg='var(--gap-lt)'; recEmoji='❌';
+    recSub='A mandatory requirement cannot be met by the primary product. A single mandatory gap overrides all other scores. Do not submit a proposal until the gap is resolved or a validated workaround is confirmed with your SE.';
+  } else if(hasDiscovery&&!hasMandatoryGap){
+    rec='More discovery needed before recommending a product';
+    recColor='var(--warn)'; recBg='var(--warn-lt)'; recEmoji='🔍';
+    recSub='Key qualification information is missing. Run the discovery questions below before recommending a product. The most critical unknowns are transfer initiator and protocol requirements.';
+  } else if(hasSE&&!hasMandatoryGap){
+    rec='Escalate to SE before next customer meeting';
+    recColor='var(--warn)'; recBg='var(--warn-lt)'; recEmoji='⚠️';
+    recSub='Technical complexity requires Sales Engineer involvement. Do not commit to product capabilities for HA, clustering, protocol configurations, or custom integrations without SE validation.';
+  } else if(isBoth){
+    rec='Recommend ShareFile + MOVEit (both products)';
+    recColor='var(--both)'; recBg='var(--both-lt)'; recEmoji='📦';
+    recSub='Both human collaboration and system automation requirements are present. ShareFile handles the user-facing layer; MOVEit handles the automation backend. Together: a complete Progress Software file movement platform.';
+    crossSell={
+      type:'both',
+      color:'var(--both)', bg:'var(--both-lt)',
+      title:'Combined platform talk track',
+      talk:'"ShareFile manages client-facing collaboration — portals, file requests, e-signature, document workflows. MOVEit handles the backend automation — scheduled transfers, SFTP/AS2 protocols, system-to-system orchestration. Both are Progress Software products. You get single-vendor consolidation with human and system file movement covered end-to-end."'
+    };
+  } else if(sf>=mv){
+    rec='Recommend ShareFile';
+    recColor='var(--sf)'; recBg='var(--sf-lt)'; recEmoji='✅';
+    recSub='Human collaboration, client portals, document workflow, and e-signature are the primary drivers. ShareFile is the primary recommendation.';
+    if(mv>25) crossSell={
+      type:'sf→mv', color:'var(--mv)', bg:'var(--mv-lt)',
+      title:'Cross-sell MOVEit (mvFit='+mv+'%)',
+      talk:'"Once documents are collected from clients via ShareFile, does your team need any backend system to automatically pick them up or route them to another application? That\'s where MOVEit Automation complements ShareFile — client-facing collection on the front end, automated backend workflow behind it."'
+    };
+  } else {
+    rec='Recommend MOVEit Transfer + Automation';
+    recColor='var(--mv)'; recBg='var(--mv-lt)'; recEmoji='✅';
+    recSub='System automation, protocol requirements (SFTP/FTPS/AS2), batch processing, and backend integration are the primary drivers. MOVEit Transfer + Automation is the primary recommendation.';
+    if(sf>25) crossSell={
+      type:'mv→sf', color:'var(--sf)', bg:'var(--sf-lt)',
+      title:'Cross-sell ShareFile (sfFit='+sf+'%)',
+      talk:'"Do external clients or business users also need to interact with files — uploading documents, checking status, or signing anything? ShareFile provides the user-friendly client-facing portal that feeds your MOVEit automation pipeline. It\'s the human interface in front of your automation backend."'
+    };
+  }
+
+  const confidence=Math.min(Math.round((gap<10?65:gap<25?78:90)*(hasWarn?0.72:1)),95);
+
+  // discovery questions
+  const dqs=[];
+  if(!S.answers.initiator||S.flags.includes('discovery_gap')) dqs.push('Who or what initiates the file transfers — a person clicking share/upload, or a scheduled system job?');
+  if(!S.answers.protocols||S.answers.protocols.label.includes('not specified')) dqs.push('Do any backend systems, trading partners, or integrations require SFTP, AS2, or FTPS specifically?');
+  dqs.push('Are there files larger than 100GB that need to be transferred? (ShareFile limit: 100GB/file)');
+  dqs.push('What solution are you replacing today, and what is the primary gap that triggered this project?');
+  dqs.push('Is this a SaaS-only procurement, or can components run on-premises?');
+  dqs.push('Are there any requirements explicitly marked mandatory that you\'d like to walk through?');
+
+  // next actions
+  const acts=[];
+  if(rec.includes('ShareFile')&&!rec.includes('MOVEit')){
+    acts.push('Schedule ShareFile demo: client portal, branded access, file requests, e-signature (RightSignature)');
+    acts.push('Confirm no SFTP server requirement exists — ShareFile supports FTPS Implicit, not SFTP');
+    acts.push('Confirm file sizes are under 100GB per file (documented ShareFile limit)');
+  }
+  if(rec.includes('MOVEit')&&!rec.includes('ShareFile')){
+    acts.push('Schedule MOVEit Transfer + Automation demo: protocol support, visual workflow designer, HA options');
+    acts.push('Request existing FTP/SFTP server inventory and current automation pain points from IT team');
+    acts.push('Confirm HA requirements: MOVEit active-active clustering vs on-prem deployment model');
+  }
+  if(isBoth){
+    acts.push('Present unified ShareFile + MOVEit story — single Progress vendor, human + system coverage');
+    acts.push('Map the end-to-end workflow: who uploads (SF) → what system processes (MV) → where it goes');
+  }
+  if(rec.includes('SE')||hasMandatoryGap){
+    acts.push('SE escalation before next customer meeting — do not commit to product capabilities without validation');
+    acts.push('Document which mandatory requirement is at risk and confirm workaround feasibility with SE');
+  }
+  if(crossSell&&!isBoth) acts.push('Prepare the cross-sell discovery question for the next meeting');
+  acts.push('Log qualification scores and all signals in CRM before this conversation ends');
+
+  const expertNotes=S.notes.filter(n=>n.note).slice(0,4);
+
+  const rp=document.getElementById('result');
+  rp.style.display='block';
+  rp.innerHTML=`
+    ${corrections.length?`<div class="correction">&#x2139; <span><b>Logic corrections in this v3:</b> ${corrections.join(' ')}</span></div>`:''}
+    <div style="background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px">
+      <div class="r-hero">
+        <div class="r-icon" style="background:${recBg}">${recEmoji}</div>
+        <div>
+          <div class="r-title" style="color:${recColor}">${rec}</div>
+          <div class="r-sub">${recSub}</div>
+        </div>
+      </div>
+
+      <div class="r-scores">
+        <div class="sc">
+          <div class="sc-lbl">ShareFile fit</div>
+          <div class="sc-track"><div class="sc-fill" style="width:${sf}%;background:var(--sf)"></div></div>
+          <div class="sc-num" style="color:var(--sf)">${sf}%</div>
+        </div>
+        <div class="sc">
+          <div class="sc-lbl">MOVEit fit</div>
+          <div class="sc-track"><div class="sc-fill" style="width:${mv}%;background:var(--mv)"></div></div>
+          <div class="sc-num" style="color:var(--mv)">${mv}%</div>
+        </div>
+      </div>
+
+      <div class="conf-row">
+        <span class="conf-lbl">Confidence</span>
+        <div class="conf-track"><div class="conf-fill" style="width:${confidence}%;background:${recColor}"></div></div>
+        <span class="conf-pct" style="color:${recColor}">${confidence}%</span>
+      </div>
+
+      ${crossSell?`<div class="cs-box" style="background:${crossSell.bg};border:0.5px solid">
+        <div class="cs-title" style="color:${crossSell.color}">&#8594; ${crossSell.title}</div>
+        <div class="cs-talk" style="color:#2D3748">${crossSell.talk}</div>
+      </div>`:''}
+
+      <div class="r-section">
+        <h3>Signals captured (${S.signals.length})</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          ${S.signals.map(s=>`<span class="sig sig-${s.t}">${s.label}</span>`).join('')}
+        </div>
+      </div>
+
+      ${expertNotes.length?`<div class="r-section">
+        <h3>Expert notes from your path</h3>
+        ${expertNotes.map(n=>`<div class="flag-item"><span>&#128161;</span><span>${n.note}</span></div>`).join('')}
+      </div>`:''}
+
+      ${hasFileLimit?`<div class="r-section">
+        <h3>&#9888; File size constraint flagged</h3>
+        <div class="flag-item"><span>&#9888;</span><span style="color:var(--warn)">ShareFile limit: 100GB per file per share. Files exceeding this require MOVEit. This was missing from previous versions of this tool.</span></div>
+      </div>`:''}
+
+      <div class="r-section">
+        <h3>Discovery questions for next conversation</h3>
+        ${dqs.slice(0,5).map(q=>`<div class="r-item"><span class="r-icon-sm" style="color:var(--mv)">?</span><span>${q}</span></div>`).join('')}
+      </div>
+
+      <div class="r-section">
+        <h3>Recommended next actions</h3>
+        ${acts.slice(0,5).map(a=>`<div class="r-item"><span class="r-icon-sm" style="color:var(--sf)">&#x2713;</span><span>${a}</span></div>`).join('')}
+      </div>
+
+      <div class="btn-row">
+        <button class="nbtn" onclick="restart()">&#x21BA; New qualification</button>
+        <button class="nbtn" onclick="window.print()">&#x1F5A8; Print / PDF</button>
+      </div>
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
