@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market intelligence agent case study</title>
+<meta name="claude:search" content="A one-page portfolio case study of an AI market intelligence agent for a B2B file-sharing and client-workflow SaaS. It covers the problem, what was built, how the agent reads and ranks sources, and a sample report excerpt with made-up data. Black and white with a mint colour field, and a pipeline diagram. Also known as a resume project page or portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:#b8f5d0;--field:light-dark(#b8f5d0,#0b0b0b);--fieldink:light-dark(#0b0b0b,#b8f5d0);--panel:light-dark(#f5f5f5,#151515);--accent:light-dark(#0b0b0b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:var(--fieldink);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{font-weight:600;margin-bottom:14px}
+.lede{font-size:18px;margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.pipe{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#ffffff,#151515);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 1px 0 light-dark(rgba(0,0,0,.08),rgba(255,255,255,.06))}
+.step b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.step small{color:var(--soft);font-size:14px;display:block}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow{justify-self:start;margin-left:21px;width:2px;height:10px;background:var(--fieldink);opacity:.5;margin-block:-6px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:14px;padding:18px}
+.card p{color:var(--soft);margin:0;font-size:15px}
+.alt{background:var(--panel)}
+.alt .card{background:var(--bg)}
+.formula{font-family:"Space Grotesk",sans-serif;font-size:clamp(18px,2.4vw,24px);font-weight:500;background:var(--field);color:var(--fieldink);border-radius:14px;padding:18px 20px;margin-bottom:18px;line-height:1.35}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--accent)}
+.bar em{font-style:normal;font-weight:600;text-align:end}
+.track{background:var(--line);border-radius:7px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.tiers{display:grid;gap:8px}
+.tier{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.tier b{font-weight:600}
+.sample{font-size:14px;color:var(--soft);margin-bottom:16px}
+.signal{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--bg)}
+.signal header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--ink);color:var(--bg)}
+.signal header span{font-size:14px;font-weight:500}
+.score{background:var(--mint);color:#0b0b0b;border-radius:10px;padding:4px 10px;font-family:"Space Grotesk",sans-serif;font-weight:700}
+.signal .body{padding:18px}
+.signal h3{font-size:20px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.pills span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.pills .head{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}
+.dims div{background:var(--panel);border-radius:10px;padding:8px;text-align:center;font-size:13px;color:var(--soft)}
+.dims b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--ink)}
+.src{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+.lab{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1.5px solid var(--ink)}
+.lab.tail{background:var(--mint);color:#0b0b0b;border-color:var(--mint)}
+.verify{font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px}
+.list{columns:2 260px;column-gap:28px;padding-left:18px;margin:0}
+.list li{margin-bottom:8px;break-inside:avoid}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ph{border:2px dashed var(--soft);border-radius:14px;padding:18px}
+.ph b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--soft);margin-bottom:4px}
+.ph p{margin:0;font-size:15px}
+a{color:inherit;text-underline-offset:3px}.file{text-decoration:none;display:block;border:1px solid var(--line)}.file:hover,.file:focus-visible{border-color:var(--ink);outline:none}.file small{display:block;margin-top:10px;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.dims{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="who">Case study · Urvashi, product marketing and GTM</div>
+   <h1>An AI agent that turns 300 market sources into a ranked GTM action list</h1>
+   <p class="lede">I designed an AI market intelligence agent for a B2B file-sharing and client-workflow SaaS. Every day and every week it reads regulators, analysts, trade press, competitors and customer voice across three regions, ranks each signal, and delivers an executive report that says what to do, who owns it and by when.</p>
+   <div class="meta"><span>US</span><span>UK and Ireland</span><span>Australia and New Zealand</span><span>SMB and mid-market</span></div>
+  </div>
+  <div class="pipe" aria-label="How the agent works, step by step">
+   <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><b>Read about 300 sources</b><small>Regulators, analysts, trade press, competitor newsrooms, review sites, forums, RSS</small></div></div>
+   <div class="arrow"></div>
+   <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></div><div><b>Filter to the reporting window</b><small>Keep dated items, drop duplicates and consumer noise</small></div></div>
+   <div class="arrow"></div>
+   <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><b>Rank every signal</b><small>The items most likely to change a decision come first</small></div></div>
+   <div class="arrow"></div>
+   <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><b>Tag theme and workflow</b><small>Balance the topic mix so security news never crowds out buyers</small></div></div>
+   <div class="arrow"></div>
+   <div class="step"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><div><b>Write and deliver the report</b><small>Executive HTML email, daily alert and weekly digest</small></div></div>
+  </div>
+ </div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#problem">The problem</a><a href="#built">What I built</a><a href="#how">How it works</a><a href="#report">What a report looks like</a><a href="#skills">Skills shown</a><a href="#files">Skills and context files</a>
+</nav>
+
+<section class="band" id="problem">
+ <div class="wrap two">
+  <div>
+   <h2>The problem: signals were everywhere, priorities were nowhere</h2>
+   <p>Selling to accountants, law firms, wealth managers and healthcare practices in three regions means watching a wide field: regulators, competitors, analysts, trade press and what customers say in reviews and forums.</p>
+   <p>Tracking that by hand is slow and uneven. News arrives with no "so what", security headlines crowd out buyer trends, and there is no consistent way to decide which item should change a campaign, a battlecard or a sales conversation this week.</p>
+  </div>
+  <div class="cards">
+   <div class="card"><h3>Too many sources</h3><p>Three regions, four verticals and hundreds of feeds, each with its own rhythm.</p></div>
+   <div class="card"><h3>No shared ranking</h3><p>Every reader judged importance differently, so action depended on who read what.</p></div>
+   <div class="card"><h3>News without action</h3><p>Summaries rarely named an owner, a timing or a claim to avoid.</p></div>
+   <div class="card"><h3>Skewed coverage</h3><p>Breach and regulation stories drowned out workflow and buyer signals.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="built">
+ <div class="wrap">
+  <h2>What I built: two scheduled reports that read like a strategist wrote them</h2>
+  <div class="cards">
+   <div class="card"><h3>Daily market alert</h3><p>The last two days, filtered to items that should change a deal, a campaign or a battlecard this week.</p></div>
+   <div class="card"><h3>Weekly digest</h3><p>The full picture: trends by workflow, competitor moves, customer voice, regulation and a 90-day watch list.</p></div>
+   <div class="card"><h3>Executive delivery</h3><p>Sent by email as a designed HTML report, on a schedule, ready to forward to leadership.</p></div>
+   <div class="card"><h3>Built-in honesty</h3><p>Every item carries a named, dated source link, and anything unconfirmed is marked <span class="verify">TO VERIFY</span>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>How it works: tiered sources, workflow tags and a balanced mix</h2>
+  <div class="two">
+   <div>
+    <h3>Sources in tiers, read on a rhythm</h3>
+    <p>About 300 sources, grouped by how fast they move and how much weight they carry.</p>
+    <div class="tiers">
+     <div class="tier"><b>Daily</b><span>Regulators, competitor newsrooms, vertical trade press and targeted news feeds</span></div>
+     <div class="tier"><b>Weekly</b><span>Analyst research, review sites, practitioner forums and community threads</span></div>
+     <div class="tier"><b>Monthly</b><span>Market reports, earnings calendars, event and consultation deadlines</span></div>
+    </div>
+   </div>
+   <div>
+    <h3>A balanced topic mix</h3>
+    <p>Fixed targets keep each report useful to GTM teams, not just security readers.</p>
+    <div class="bars" id="mix"></div>
+   </div>
+  <div>
+   <div>
+    <h3>Every signal tagged to a buyer workflow</h3>
+    <p>Tags connect market news to the jobs customers actually do, so product, sales and marketing can each find what touches their work.</p>
+    <div class="tags" id="wf"></div>
+   </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="report">
+ <div class="wrap">
+  <h2>What a report looks like</h2>
+  <p class="sample">Illustrative excerpt. "Lumen Files" is a fictional product, and every company, signal and source below is made up to show the layout.</p>
+  <div class="two">
+   <article class="signal">
+    <header><span>Signal card · UK and Ireland · Weekly digest</span></header>
+    <div class="body">
+     <h3>A practice-management suite for accountants adds a free client portal to its core plan</h3>
+     <div class="pills"><span class="head">Headwind</span><span>Theme: competitor move</span><span>Workflow: client portal</span><span>Workflow: pricing and switching</span></div>
+     <p><b>So what for Lumen Files:</b> small practices may see a portal as "already included". Lead with secure external sharing and audit trails, not the portal itself.</p>
+     <p class="src">Source: Example Accounting Weekly, 3 Dec · Owner: Product marketing · Flag: battlecard update</p>
+    </div>
+   </article>
+   <div>
+    <h3>Top actions this week</h3>
+    <div class="tablewrap">
+     <table class="stack">
+      <thead><tr><th>Action</th><th>Owner</th><th>Timing</th><th>Label</th></tr></thead>
+      <tbody id="actions"></tbody>
+     </table>
+    </div>
+   </div>
+  </div>
+  <h3 style="margin-top:clamp(28px,4vw,44px)">Also in every report</h3>
+  <ul class="list">
+   <li>Tailwind and headwind labels on every item</li>
+   <li>A data-leak table that highlights the leaks relevant to the market</li>
+   <li>A regulation tracker with dates and deadlines</li>
+   <li>An action plan by team: product marketing, sales enablement, product, partners</li>
+   <li>Claims to avoid in messaging this period</li>
+   <li>A 90-day watch list of what is coming</li>
+   <li>Named, dated source links for every item</li>
+   <li>Unconfirmed items marked to verify before use</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>Skills shown</h2>
+  <div class="cards">
+   <div class="card"><h3>Market intelligence</h3><p>Built a source map across three regions and four verticals, and defined what counts as a signal worth acting on.</p></div>
+   <div class="card"><h3>Go-to-market strategy</h3><p>Turned signals into owned actions for product marketing, sales enablement, product and partners.</p></div>
+   <div class="card"><h3>AI agent design</h3><p>Designed a scheduled agent that collects, ranks, tags and writes, with guardrails for sourcing and uncertainty.</p></div>
+   <div class="card"><h3>Prompt and workflow design</h3><p>Wrote the ranking rules, the tag taxonomy, the topic mix and the report template that keep output consistent.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="files">
+ <div class="wrap">
+  <h2>Skills and context files</h2>
+  <p>A generic, reusable version of the agent, with company names and real report content left out. <a href="https://github.com/survashi148-stack/gtm-agents-and-skills/tree/main/market-intelligence-agent">See the repository on GitHub</a>.</p>
+  <div class="cards"><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/skills/market-intelligence-report/SKILL.md"><h3>Claude skill</h3><p>The agent packaged as a reusable skill</p><small>skills/market-intelligence-report/SKILL.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/prompts/daily-alert.md"><h3>Daily alert prompt</h3><p>Template for the two-day alert run</p><small>agent/prompts/daily-alert.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/prompts/weekly-digest.md"><h3>Weekly digest prompt</h3><p>Template for the seven-day digest run</p><small>agent/prompts/weekly-digest.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/workflow-tags.md"><h3>Workflow tags</h3><p>Themes, workflows and the topic mix</p><small>agent/workflow-tags.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/report-structure.md"><h3>Report structure</h3><p>Every section of both reports</p><small>agent/report-structure.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/source-tiers-template.md"><h3>Source tiers</h3><p>Template for a tiered source list</p><small>agent/source-tiers-template.md</small></a><a class="card file" href="https://github.com/survashi148-stack/gtm-agents-and-skills/blob/main/market-intelligence-agent/agent/company-context-template.md"><h3>Company context</h3><p>Product, market and rules the agent reads</p><small>agent/company-context-template.md</small></a></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Built with an AI agent (Claude) running on a schedule. The product is described generically, and all sample data on this page is fictional.</div></footer>
+
+<script>
+{
+ const bar=(l,v,max,t)=>`<div class="bar"><span>${l}</span><div class="track"><i style="width:${v/max*100}%"></i></div><em>${t}</em></div>`;
+ document.getElementById('mix').innerHTML=[['Workflows and buyer trends',30,'30%'],['Competitor moves',20,'20%'],['Customer voice',20,'20%'],['Security and regulation',30,'≤30%']].map(([l,v,t])=>bar(l,v,30,t)).join('');
+ document.getElementById('wf').innerHTML=['Onboarding','Document requests','E-signature','Client portal','External sharing','Automation and AI','Compliance','Pricing and switching'].map(t=>`<span>${t}</span>`).join('');
+ const A=[
+  ['Refresh the portal battlecard with a "secure sharing beyond the portal" angle','Sales enablement','This week',1],
+  ['Publish a guide to new client ID check rules for small firms','Product marketing','Before 15 Jan','tail'],
+  ['Ask partners in Australia about a rumoured price cut by a rival <span class="verify">TO VERIFY</span>','Partners','Next 2 weeks',1],
+  ['Add an e-signature audit trail demo to the onboarding webinar','Product','This quarter','tail']
+ ];
+ document.getElementById('actions').innerHTML=A.map(([a,o,t,k])=>`<tr><td>${a}</td><td>${o}</td><td>${t}</td><td><span class="lab ${k==='tail'?'tail':''}">${k==='tail'?'Tailwind':'Headwind'}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
